@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.widgetkit-extension</string>
+	</dict>
+	<!--
+	  Без этого ключа `Activity.request(...)` в extension-процессе (виджет,
+	  Control Widget Intent из Пункта управления) молча падает с
+	  `ActivityAuthorizationError.unsupported`, потому что ActivityKit
+	  проверяет именно Info.plist-бандла того процесса, из которого вызван
+	  request. Main-app у нас уже помечен как поддерживающий Live Activities,
+	  но extension наследует далеко не всё — флаг нужен буквально в обоих
+	  Info.plist'ах.
+	-->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
+	<true/>
+</dict>
+</plist>

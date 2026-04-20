@@ -6,14 +6,67 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		632CD3362F8711600027F737 /* SharXCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000022F870E680027F737 /* SharXCore */; };
+		632CD3372F8711600027F737 /* SharXCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000032F870E680027F737 /* SharXCore */; };
+		A10000212F870E680027F737 /* SharXPacketTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000102F870E680027F737 /* SharXPacketTunnel.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A300000B2F870E680027F737 /* SharXCore in Frameworks */ = {isa = PBXBuildFile; productRef = A300000A2F870E680027F737 /* SharXCore */; };
+		A300000E2F870E680027F737 /* SharXConnectWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A30000092F870E680027F737 /* SharXConnectWidgets.appex */; platformFilter = ios; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B20000042F870E680027F737 /* LibXray in Frameworks */ = {isa = PBXBuildFile; productRef = B20000022F870E680027F737 /* LibXray */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000222F870E680027F737 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 632CD2E52F870E680027F737 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000122F870E680027F737;
+			remoteInfo = SharXPacketTunnel;
+		};
+		A300000C2F870E680027F737 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 632CD2E52F870E680027F737 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A30000012F870E680027F737;
+			remoteInfo = SharXConnectWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000202F870E680027F737 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000212F870E680027F737 /* SharXPacketTunnel.appex in Embed Foundation Extensions */,
+				A300000E2F870E680027F737 /* SharXConnectWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		632CD2ED2F870E680027F737 /* SharX Connect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SharX Connect.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		632CD2ED2F870E680027F737 /* SharXConnect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SharXConnect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000102F870E680027F737 /* SharXPacketTunnel.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SharXPacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000092F870E680027F737 /* SharXConnectWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SharXConnectWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		632CD2EF2F870E680027F737 /* SharX Connect */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "SharX Connect";
+			sourceTree = "<group>";
+		};
+		A10000112F870E680027F737 /* SharXPacketTunnel */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharXPacketTunnel;
+			sourceTree = "<group>";
+		};
+		A30000082F870E680027F737 /* SharXConnectWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharXConnectWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +76,24 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				632CD3362F8711600027F737 /* SharXCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000142F870E680027F737 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				632CD3372F8711600027F737 /* SharXCore in Frameworks */,
+				B20000042F870E680027F737 /* LibXray in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000022F870E680027F737 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A300000B2F870E680027F737 /* SharXCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +104,8 @@
 			isa = PBXGroup;
 			children = (
 				632CD2EF2F870E680027F737 /* SharX Connect */,
+				A10000112F870E680027F737 /* SharXPacketTunnel */,
+				A30000082F870E680027F737 /* SharXConnectWidgets */,
 				632CD2EE2F870E680027F737 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +113,9 @@
 		632CD2EE2F870E680027F737 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				632CD2ED2F870E680027F737 /* SharX Connect.app */,
+				632CD2ED2F870E680027F737 /* SharXConnect.app */,
+				A10000102F870E680027F737 /* SharXPacketTunnel.appex */,
+				A30000092F870E680027F737 /* SharXConnectWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,20 +130,71 @@
 				632CD2E92F870E680027F737 /* Sources */,
 				632CD2EA2F870E680027F737 /* Frameworks */,
 				632CD2EB2F870E680027F737 /* Resources */,
+				A10000202F870E680027F737 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A10000232F870E680027F737 /* PBXTargetDependency */,
+				A300000D2F870E680027F737 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				632CD2EF2F870E680027F737 /* SharX Connect */,
 			);
 			name = "SharX Connect";
 			packageProductDependencies = (
+				A10000022F870E680027F737 /* SharXCore */,
 			);
 			productName = "SharX Connect";
-			productReference = 632CD2ED2F870E680027F737 /* SharX Connect.app */;
+			productReference = 632CD2ED2F870E680027F737 /* SharXConnect.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A10000122F870E680027F737 /* SharXPacketTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000162F870E680027F737 /* Build configuration list for PBXNativeTarget "SharXPacketTunnel" */;
+			buildPhases = (
+				A10000132F870E680027F737 /* Sources */,
+				A10000142F870E680027F737 /* Frameworks */,
+				A10000152F870E680027F737 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000112F870E680027F737 /* SharXPacketTunnel */,
+			);
+			name = SharXPacketTunnel;
+			packageProductDependencies = (
+				A10000032F870E680027F737 /* SharXCore */,
+				B20000022F870E680027F737 /* LibXray */,
+			);
+			productName = SharXPacketTunnel;
+			productReference = A10000102F870E680027F737 /* SharXPacketTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A30000012F870E680027F737 /* SharXConnectWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A30000072F870E680027F737 /* Build configuration list for PBXNativeTarget "SharXConnectWidgets" */;
+			buildPhases = (
+				A30000042F870E680027F737 /* Sources */,
+				A30000022F870E680027F737 /* Frameworks */,
+				A30000032F870E680027F737 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A30000082F870E680027F737 /* SharXConnectWidgets */,
+			);
+			name = SharXConnectWidgets;
+			packageProductDependencies = (
+				A300000A2F870E680027F737 /* SharXCore */,
+			);
+			productName = SharXConnectWidgets;
+			productReference = A30000092F870E680027F737 /* SharXConnectWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -83,29 +209,56 @@
 					632CD2EC2F870E680027F737 = {
 						CreatedOnToolsVersion = 26.4;
 					};
+					A10000122F870E680027F737 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+					A30000012F870E680027F737 = {
+						CreatedOnToolsVersion = 26.4;
+					};
 				};
 			};
 			buildConfigurationList = 632CD2E82F870E680027F737 /* Build configuration list for PBXProject "SharX Connect" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
+				ru,
 			);
 			mainGroup = 632CD2E42F870E680027F737;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A10000012F870E680027F737 /* XCLocalSwiftPackageReference "SharXCore" */,
+				B20000012F870E680027F737 /* XCLocalSwiftPackageReference "Vendor/LibXrayLocal" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 632CD2EE2F870E680027F737 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				632CD2EC2F870E680027F737 /* SharX Connect */,
+				A10000122F870E680027F737 /* SharXPacketTunnel */,
+				A30000012F870E680027F737 /* SharXConnectWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		632CD2EB2F870E680027F737 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000152F870E680027F737 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000032F870E680027F737 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +275,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000132F870E680027F737 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000042F870E680027F737 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10000232F870E680027F737 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000122F870E680027F737 /* SharXPacketTunnel */;
+			targetProxy = A10000222F870E680027F737 /* PBXContainerItemProxy */;
+		};
+		A300000D2F870E680027F737 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = A30000012F870E680027F737 /* SharXConnectWidgets */;
+			targetProxy = A300000C2F870E680027F737 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		632CD2F62F870E690027F737 /* Debug */ = {
@@ -178,8 +359,9 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -236,8 +418,9 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -251,11 +434,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "SharX Connect/SharX Connect.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SharX Connect/SharX Connect.Catalyst.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QUS69257J3;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SharX Connect";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Камера нужна, чтобы считать QR-код с URL подписки.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -265,10 +455,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "kpichugin.SharX-Connect";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect;
+				PRODUCT_NAME = SharXConnect;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -283,11 +476,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "SharX Connect/SharX Connect.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "SharX Connect/SharX Connect.Catalyst.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = QUS69257J3;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SharX Connect";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Камера нужна, чтобы считать QR-код с URL подписки.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -297,10 +497,163 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "kpichugin.SharX-Connect";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect;
+				PRODUCT_NAME = SharXConnect;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A10000172F870E680027F737 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SharXPacketTunnel/SharXPacketTunnel.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SharXPacketTunnel/SharXPacketTunnel.Catalyst.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PacketTunnelInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SharXPacketTunnel;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				OTHER_LDFLAGS = "-lresolv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect.SharXPacketTunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000182F870E680027F737 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SharXPacketTunnel/SharXPacketTunnel.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = SharXPacketTunnel/SharXPacketTunnel.Catalyst.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PacketTunnelInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SharXPacketTunnel;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				OTHER_LDFLAGS = "-lresolv";
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect.SharXPacketTunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A30000052F870E680027F737 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = SharXConnectWidgets/SharXConnectWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SharXConnectWidgetsInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SharX Connect Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect.SharXConnectWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A30000062F870E680027F737 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = SharXConnectWidgets/SharXConnectWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DEVELOPMENT_TEAM = Q3M9UTRJTA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SharXConnectWidgetsInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "SharX Connect Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sharxapps.connect.SharXConnectWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -331,7 +684,59 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A10000162F870E680027F737 /* Build configuration list for PBXNativeTarget "SharXPacketTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000172F870E680027F737 /* Debug */,
+				A10000182F870E680027F737 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A30000072F870E680027F737 /* Build configuration list for PBXNativeTarget "SharXConnectWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A30000052F870E680027F737 /* Debug */,
+				A30000062F870E680027F737 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A10000012F870E680027F737 /* XCLocalSwiftPackageReference "SharXCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SharXCore;
+		};
+		B20000012F870E680027F737 /* XCLocalSwiftPackageReference "Vendor/LibXrayLocal" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/LibXrayLocal;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000022F870E680027F737 /* SharXCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000012F870E680027F737 /* XCLocalSwiftPackageReference "SharXCore" */;
+			productName = SharXCore;
+		};
+		A10000032F870E680027F737 /* SharXCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000012F870E680027F737 /* XCLocalSwiftPackageReference "SharXCore" */;
+			productName = SharXCore;
+		};
+		A300000A2F870E680027F737 /* SharXCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000012F870E680027F737 /* XCLocalSwiftPackageReference "SharXCore" */;
+			productName = SharXCore;
+		};
+		B20000022F870E680027F737 /* LibXray */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B20000012F870E680027F737 /* XCLocalSwiftPackageReference "Vendor/LibXrayLocal" */;
+			productName = LibXray;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 632CD2E52F870E680027F737 /* Project object */;
 }
