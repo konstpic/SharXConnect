@@ -15,7 +15,7 @@
 | `x-hwid` | Стабильный ID устройства (hex, 32 симв.) | `SubscriptionDeviceHeaders` | да |
 | `x-device-os` | `iOS` \| `macOS` \| `Unknown` | `SubscriptionDeviceHeaders` | да |
 | `x-ver-os` | Версия ОС (`18.2`, `26.0.1`) | `SubscriptionDeviceHeaders` | да |
-| `x-device-model` | `hw.machine` (`iPhone15,2`, `arm64` в симуляторе) | `SubscriptionDeviceHeaders` | да |
+| `x-device-model` | Маркетинговое имя (`iPhone 14 Pro Max`, `iPad Pro 11-inch (M4)`), на симуляторе — из `SIMULATOR_MODEL_IDENTIFIER`; если идентификатор не опознан — сам `hw.machine` | `SubscriptionDeviceHeaders.deviceModelName` | да |
 | `X-SharX-Refresh-Planned-Seconds` | Секунды до следующего автообновления | `SubscriptionRefreshService.refresh` | только если на подписке включено автообновление |
 
 ### `Accept: */*`

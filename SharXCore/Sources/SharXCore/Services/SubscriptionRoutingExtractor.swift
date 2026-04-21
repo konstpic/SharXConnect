@@ -42,6 +42,11 @@ public enum SubscriptionRoutingExtractor: Sendable {
 
     private static func decodeRoutingValue(_ value: Any) -> RoutingProfile? {
         if let s = value as? String {
+            if let parsed = RoutingSubscriptionAnnouncementParser.parse(s),
+               let p = try? RoutingAnnounceDecoder.decodeProfile(base64Payload: parsed.payload)
+            {
+                return p
+            }
             return try? RoutingAnnounceDecoder.decodeProfile(base64Payload: s)
         }
         if let nested = value as? [String: Any] {

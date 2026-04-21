@@ -68,6 +68,128 @@ public enum TLSFragmentParameterGenerator: Sendable {
         )
     }
 
+    // MARK: - Browser / DPI-bypass presets
+
+    /// Известные профили фрагментации, подобранные под реальные паттерны
+    /// браузеров и популярные DPI-обходчики. В отличие от `randomized()`
+    /// эти значения проверены сообществом и чаще «пробивают» типовые
+    /// DPI-установки (ТСПУ и т.п.), когда дефолтный `tlshello + 100-200`
+    /// не справляется.
+    public enum BrowserPreset: String, CaseIterable, Sendable, Identifiable {
+        /// Балансированный дефолт: Client Hello + длинные фрагменты.
+        /// Ок для лёгких DPI, большинство панелей так и поставляют.
+        case happDefault
+        /// Chrome-like: короткие TCP-фрагменты первых 1–3 пакетов,
+        /// небольшие интервалы. Часто лучший вариант для ТСПУ.
+        case chrome
+        /// Firefox-like: средние фрагменты 1–3 пакетов с бо́льшими
+        /// задержками — полезно там, где DPI ловит «слишком быстрый»
+        /// обмен.
+        case firefox
+        /// Safari/iOS-like: расщепляется только Client Hello,
+        /// фрагменты чуть больше чем у Chrome, с шумами для маскировки.
+        case safari
+        /// Edge-like: TCP-фрагментация с более широким диапазоном
+        /// max-split, стабильный вариант для жёстких корпоративных DPI.
+        case edge
+        /// Zapret/GoodbyeDPI-агрессивный: минимальные куски первых
+        /// 1–5 пакетов, нулевой интервал. Самая «пробивная», но иногда
+        /// ломает стабильность соединения.
+        case aggressive
+        /// Стелс-TLS: tlshello + узкие длины + шумы. Подходит для
+        /// маршрутов, где нужно именно скрыть сигнатуру Client Hello.
+        case stealthTLS
+
+        public var id: String { rawValue }
+
+        /// Ключ для локализации в `Localizable.xcstrings`.
+        public var localizationKey: String {
+            "tls.preset.\(rawValue)"
+        }
+    }
+
+    /// Возвращает `FormState` для выбранного пресета. Все пресеты
+    /// включают `fragmentEnabled = true`; `noiseEnabled` управляется
+    /// индивидуально — там, где шумы реально помогают.
+    public static func preset(_ preset: BrowserPreset) -> FormState {
+        switch preset {
+        case .happDefault:
+            return happLikeDefaults
+
+        case .chrome:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "1-3",
+                lengthFrom: 10, lengthTo: 50,
+                intervalFrom: 1, intervalTo: 8,
+                maxSplitFrom: 1, maxSplitTo: 3,
+                noiseEnabled: false,
+                noisePacketFrom: 32, noisePacketTo: 128,
+                noiseDelayFrom: 5, noiseDelayTo: 25
+            )
+
+        case .firefox:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "1-3",
+                lengthFrom: 20, lengthTo: 100,
+                intervalFrom: 5, intervalTo: 15,
+                maxSplitFrom: 1, maxSplitTo: 3,
+                noiseEnabled: false,
+                noisePacketFrom: 32, noisePacketTo: 128,
+                noiseDelayFrom: 5, noiseDelayTo: 25
+            )
+
+        case .safari:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "tlshello",
+                lengthFrom: 30, lengthTo: 80,
+                intervalFrom: 3, intervalTo: 12,
+                maxSplitFrom: 2, maxSplitTo: 5,
+                noiseEnabled: true,
+                noisePacketFrom: 48, noisePacketTo: 160,
+                noiseDelayFrom: 8, noiseDelayTo: 30
+            )
+
+        case .edge:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "1-5",
+                lengthFrom: 5, lengthTo: 30,
+                intervalFrom: 3, intervalTo: 10,
+                maxSplitFrom: 1, maxSplitTo: 4,
+                noiseEnabled: false,
+                noisePacketFrom: 32, noisePacketTo: 128,
+                noiseDelayFrom: 5, noiseDelayTo: 25
+            )
+
+        case .aggressive:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "1-5",
+                lengthFrom: 1, lengthTo: 10,
+                intervalFrom: 0, intervalTo: 5,
+                maxSplitFrom: 1, maxSplitTo: 3,
+                noiseEnabled: false,
+                noisePacketFrom: 16, noisePacketTo: 64,
+                noiseDelayFrom: 1, noiseDelayTo: 5
+            )
+
+        case .stealthTLS:
+            return FormState(
+                fragmentEnabled: true,
+                packetsXray: "tlshello",
+                lengthFrom: 6, lengthTo: 24,
+                intervalFrom: 2, intervalTo: 10,
+                maxSplitFrom: 2, maxSplitTo: 6,
+                noiseEnabled: true,
+                noisePacketFrom: 24, noisePacketTo: 96,
+                noiseDelayFrom: 3, noiseDelayTo: 20
+            )
+        }
+    }
+
     /// Случайный набор в разумных пределах (для подбора под DPI).
     public static func randomized() -> FormState {
         var rng = SystemRandomNumberGenerator()

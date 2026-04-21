@@ -199,35 +199,55 @@ public enum XrayConfigBuilder: Sendable {
         return t
     }
 
+    /// Формирует freedom-outbound для TLS/TCP фрагментации.
+    ///
+    /// Важный нюанс сериализации: xray-core (`infra/conf/common.go`,
+    /// `Int32Range.UnmarshalJSON`) принимает `length` / `interval` /
+    /// `maxSplit` / `delay` **только** как строку вида `"A-B"` или как
+    /// целое число. Если отдать объект `{"from": A, "to": B}` — парсер
+    /// возвращает `Invalid integer range…`, весь freedom-outbound не
+    /// инициализируется, dialerProxy цепочка ломается и прокси-outbound
+    /// не может установить соединение. Поэтому все диапазоны
+    /// сериализуем именно строками.
+    ///
+    /// Поле `noises.applyTo` отсутствует в xray-core (это sing-box'овая
+    /// опция); оставлять его нельзя — в строгих режимах
+    /// (`disallowUnknownFields`) это тоже приводит к ошибке.
     private static func freedomFragmentOutbound(_ frag: TunnelTLSFragmentSettings) -> [String: Any] {
-        let fragment: [String: Any] = [
-            "packets": frag.packets,
-            "length": [
-                "from": frag.lengthFrom,
-                "to": frag.lengthTo,
-            ],
-            "interval": [
-                "from": frag.intervalFrom,
-                "to": frag.intervalTo,
-            ],
-            "maxSplit": [
-                "from": min(frag.maxSplitFrom, frag.maxSplitTo),
-                "to": max(frag.maxSplitFrom, frag.maxSplitTo),
-            ],
+        let lengthFrom = max(1, min(frag.lengthFrom, frag.lengthTo))
+        let lengthTo = max(lengthFrom, max(frag.lengthFrom, frag.lengthTo))
+        let intervalFrom = max(0, min(frag.intervalFrom, frag.intervalTo))
+        let intervalTo = max(intervalFrom, max(frag.intervalFrom, frag.intervalTo))
+        let maxSplitFrom = max(1, min(frag.maxSplitFrom, frag.maxSplitTo))
+        let maxSplitTo = max(maxSplitFrom, max(frag.maxSplitFrom, frag.maxSplitTo))
+
+        var fragment: [String: Any] = [
+            "length": rangeString(lengthFrom, lengthTo),
+            "interval": rangeString(intervalFrom, intervalTo),
+            "maxSplit": rangeString(maxSplitFrom, maxSplitTo),
         ]
+        // Xray ветвится по `packets`: "tlshello" / "N-M" / "" (весь поток).
+        // Пустое значение у нас никогда не приходит, но на всякий случай
+        // отдаём поле только если строка непустая — иначе parser может
+        // вернуть `PacketsFrom can't be 0` на ровном месте.
+        let packets = frag.packets.trimmingCharacters(in: .whitespaces)
+        if !packets.isEmpty {
+            fragment["packets"] = packets
+        }
+
         var settings: [String: Any] = [
             "fragment": fragment,
         ]
         if frag.noiseEnabled {
+            let noiseFrom = max(1, min(frag.noisePacketFrom, frag.noisePacketTo))
+            let noiseTo = max(noiseFrom, max(frag.noisePacketFrom, frag.noisePacketTo))
+            let delayFrom = max(0, min(frag.noiseDelayFrom, frag.noiseDelayTo))
+            let delayTo = max(delayFrom, max(frag.noiseDelayFrom, frag.noiseDelayTo))
             settings["noises"] = [
                 [
                     "type": "rand",
-                    "packet": "\(min(frag.noisePacketFrom, frag.noisePacketTo))-\(max(frag.noisePacketFrom, frag.noisePacketTo))",
-                    "delay": [
-                        "from": min(frag.noiseDelayFrom, frag.noiseDelayTo),
-                        "to": max(frag.noiseDelayFrom, frag.noiseDelayTo),
-                    ],
-                    "applyTo": "ip",
+                    "packet": rangeString(noiseFrom, noiseTo),
+                    "delay": rangeString(delayFrom, delayTo),
                 ],
             ]
         }
@@ -236,6 +256,14 @@ public enum XrayConfigBuilder: Sendable {
             "protocol": "freedom",
             "settings": settings,
         ]
+    }
+
+    /// Возвращает `"A"` если `from == to` и `"A-B"` в противном случае —
+    /// так xray-core принимает оба варианта через одну и ту же
+    /// `Int32Range`. Одиночное число как строку парсер тоже понимает
+    /// (внутри вызывается `strconv.Atoi`).
+    private static func rangeString(_ from: Int, _ to: Int) -> String {
+        from == to ? "\(from)" : "\(from)-\(to)"
     }
 }
 

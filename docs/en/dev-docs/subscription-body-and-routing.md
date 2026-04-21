@@ -41,12 +41,29 @@ The authoritative registry of keys lives in `SubscriptionBodyDirectives.knownKey
 | `profile-web-page-url` | URL | "Website" button on the card — panel / user cabinet. | `SubscriptionEntity.webPageURLString` |
 | `announce` | `string` or `base64:<utf8>` | Short panel announcement shown on the card. Text is trimmed to 200 characters. | `SubscriptionEntity.announceText` |
 | `routing-enable` | bool (Happ semantics) | The panel can **disable** app-side routing for this subscription (`false` / `0` / `no` / `off` / any non-true token). `true` enables it. Missing key → `nil` (the app uses its global flag). | `SubscriptionEntity.panelRoutingEnabled` + `RoutingProfileStore.setRoutingEnabled` |
+| `routing` | Happ / Incy (see below) | Imports a `RoutingProfile` from the subscription response. Parsed by `RoutingSubscriptionAnnouncementParser`; decoded with `RoutingAnnounceDecoder`. **Overrides** plaintext body links and embedded JSON routing when the header / leading `#routing` decodes successfully. | `RoutingProfileStore.upsert` (+ active routing when mode is `onadd`) |
 | `hide-source-url` | bool (Happ semantics) | `true` → the "Subscription settings" screen **hides** the source-URL section. The user cannot see or copy the URL. Deleting the whole subscription is still available. Missing key → value is preserved (a refresh without the directive does not reset a previously hidden URL). | `SubscriptionEntity.hideSourceURL` |
+
+### `routing` header / `#routing` (Happ / Incy)
+
+Supported shapes (same as many Happ / Incy panels):
+
+1. **Raw Base64** — entire value is the Base64 JSON profile (optional `base64:` prefix). Treated as **`onadd`**: after upsert, the profile becomes **active** and routing is **enabled**.
+2. **Full link** — any scheme, including scheme-less `://routing/…`, with path **`/routing/add/<base64>`** or **`/routing/onadd/<base64>`**:
+   - **`add`** — upsert only (active profile unchanged unless the list was empty — same as `RoutingProfileStore.upsert`).
+   - **`onadd`** — upsert, then set this profile active and turn routing on.
+
+The Base64 segment must be URL-safe or standard Base64 without path `/` characters inside the first path segment (same constraint as URL-based deep links).
+
+### Routing line in plaintext body
+
+Anywhere in the subscription body (including after node lines), a line or substring containing `…://routing/add/…` or `…://routing/onadd/…` (or `://routing/…` without a scheme) is scanned; the **last** match wins if several appear. This is evaluated only when the merged `routing` key is absent or does not decode. Precedence: **`routing` header / `#routing`** → **last body link** → **embedded JSON** (`SubscriptionRoutingExtractor.extract`).
 
 ### Value parsing
 
 - **Bool (`routing-enable`, `hide-source-url`)** — `SubscriptionBodyDirectives.parseBool`. `true` / `1` / `yes` / `on` (case-insensitive, trimmed) → `true`. Any other **non-empty** value → `false`. Empty / missing → `nil` (do not touch state).
 - **`base64:<...>` prefix** (`profile-title`, `announce`) — `SubscriptionBodyDirectives.decodeMaybeBase64`. The prefix is stripped and the payload is UTF-8 decoded; on failure the value is ignored (`nil`). The prefix is case-insensitive; any whitespace after the colon is allowed.
+- **`routing`** — `RoutingSubscriptionAnnouncementParser.parse` (Happ / Incy `routing` subsection above).
 - **Interval** (`profile-update-interval`) — `SubscriptionFetcher.parseProfileUpdateIntervalHours`: strictly `Int > 0`, otherwise `nil`.
 
 ### Example body with leading directives
@@ -90,7 +107,7 @@ Key names, separators (`key: value` or `key value` with a single space) and the 
 
 ## Embedded routing profile in JSON
 
-`SubscriptionRoutingExtractor.extract` looks for a routing profile **inside a JSON body**, without replacing the node parser.
+If the merged **`routing`** key is absent or invalid and no `/routing/add/` / `/routing/onadd/` link is found in plaintext, `SubscriptionRoutingExtractor.extract` looks for a routing profile **inside a JSON body**, without replacing the node parser. JSON-derived imports use **`add`** semantics only (no forced activation).
 
 Top-level candidate keys (case-insensitive):
 
@@ -100,11 +117,46 @@ Top-level candidate keys (case-insensitive):
 Value may be:
 
 - **Base64 string** — decoded via `RoutingAnnounceDecoder` (same format as the payload in `sharx://routing/add/…`).
+- **String URL** — e.g. `happ://routing/onadd/<base64>` (same rules as the HTTP header).
 - **Nested JSON object** — decoded as `RoutingProfile`.
 
 If the root JSON has a `GlobalProxy` / `globalProxy` field, the whole object is treated as a `RoutingProfile`.
 
 On successful extraction the profile is handed to `RoutingProfileStore.upsert` (an empty name is back-filled from the subscription display name when needed).
+
+---
+
+## Auto-downloading geo data files
+
+Whenever refresh results in an imported or updated `RoutingProfile`, `SubscriptionRefreshService` calls `GeoDataDownloader.update(for:)`. It downloads `geoip.dat` and `geosite.dat` from the profile's `Geoipurl` / `Geositeurl` into `AppGroupPaths.geoDataDirectoryURL/geo/` (shared by all profiles — `PacketTunnel` reads them from there when building the xray config).
+
+Downloads are **not** performed on every refresh; they kick in only when one of the following is true:
+
+- the destination file does not exist on disk;
+- the URL changed since the last successful download for this profile;
+- the profile's `LastUpdated` field is **greater** than the one recorded in metadata (compared as `Unix timestamp` or ISO-8601 — numerically / by date).
+
+Metadata lives in `…/geo/metadata.json` (versioned structure, keyed by `RoutingProfile.id`).
+
+The result (`GeoDataDownloader.Update`) bubbles up via `SubscriptionRefreshOutcome.geoUpdate`, and `HomeConnectView` renders a short green banner announcing the updated files.
+
+---
+
+## User feedback
+
+`SubscriptionRefreshService.refresh` takes an `onEvent: (SubscriptionRefreshEvent) -> Void` callback and also returns a final `SubscriptionRefreshOutcome`. The home screen uses both to drive a **sequential** banner queue in `StatusBannerCenter`:
+
+1. “Refreshing “X”…” — progress banner, shown even before the network response lands (manual refresh only).
+2. “Routing profile “Y” added / refreshed [and activated]” — on `.routingImported`.
+3. “Updating geo files…” — on `.geoDownloadStarted`.
+4. “Geo files updated…” — on `.geoDownloadFinished` (only when something was actually re-downloaded; skipped when the files were already fresh).
+5. “Subscription “X” refreshed · N servers” — final success banner once `refresh` returns.
+
+Events fire in any viable combination, and `StatusBannerCenter` keeps a proper queue with per-item `minDuration` so rapid steps do not flicker past in split-seconds. Errors (`showError`) instantly drop the queue and surface a red banner that auto-dismisses after 5 s.
+
+The banner itself is a top-anchored drop-down overlay (`StatusBannerOverlay`). Enter/leave animations use `move(edge: .top) + opacity + scale(anchor: .top)` wrapped in `spring(response: 0.45, dampingFraction: 0.78)`.
+
+Scheduled auto-refresh uses the same pipeline but without the leading progress banner (`announceStart: false`): users only see the content-carrying success banners (routing imported / geo updated) when something actually changed.
 
 ---
 

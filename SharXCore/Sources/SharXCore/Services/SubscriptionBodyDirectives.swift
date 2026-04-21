@@ -28,6 +28,8 @@ public enum SubscriptionBodyDirectives: Sendable {
         "announce",
         "routing-enable",
         "hide-source-url",
+        // Happ / Incy: raw Base64 or `*://routing/{add|onadd}/<base64>` (see `RoutingSubscriptionAnnouncementParser`).
+        "routing",
     ]
 
     /// Parses leading `#key: value` / `#key value` lines from plaintext.
@@ -47,6 +49,17 @@ public enum SubscriptionBodyDirectives: Sendable {
             }
         }
         return result
+    }
+
+    /// Strips optional `base64:` prefix and surrounding whitespace; returns the **raw Base64 string**
+    /// for `RoutingAnnounceDecoder` (payload is JSON bytes, not UTF-8 text like `profile-title`).
+    public static func routingAnnouncePayloadString(_ raw: String) -> String? {
+        var s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !s.isEmpty else { return nil }
+        if s.lowercased().hasPrefix("base64:") {
+            s = String(s.dropFirst(7)).trimmingCharacters(in: .whitespaces)
+        }
+        return s.isEmpty ? nil : s
     }
 
     /// Strips optional `base64:` prefix; returns UTF-8 decoded text, otherwise the raw value.

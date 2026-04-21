@@ -62,4 +62,17 @@ struct SubscriptionBodyDirectivesTests {
         #expect(SubscriptionBodyDirectives.decodeMaybeBase64("Plain text") == "Plain text")
         #expect(SubscriptionBodyDirectives.decodeMaybeBase64(nil) == nil)
     }
+
+    @Test("routingAnnouncePayloadString strips optional base64: prefix for routing directives")
+    func routingAnnouncePayloadString() {
+        let raw = Data("{}".utf8).base64EncodedString()
+        #expect(SubscriptionBodyDirectives.routingAnnouncePayloadString("  base64:  \(raw)  ") == raw)
+        #expect(SubscriptionBodyDirectives.routingAnnouncePayloadString(raw) == raw)
+        #expect(SubscriptionBodyDirectives.routingAnnouncePayloadString("   ") == nil)
+    }
+
+    @Test("known keys include routing for HTTP header extraction")
+    func knownKeysIncludeRouting() {
+        #expect(SubscriptionBodyDirectives.knownKeys.contains("routing"))
+    }
 }

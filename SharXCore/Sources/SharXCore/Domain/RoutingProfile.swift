@@ -1,6 +1,6 @@
 import Foundation
 
-/// Профиль маршрутизации из анонса `sharx://routing/add/<base64(JSON)>` или из ответа подписки.
+/// Профиль маршрутизации из анонса `sharx://routing/add/<base64(JSON)>`, заголовка `routing` (Happ / Incy) или из ответа подписки.
 /// Булевы поля в JSON часто приходят строками `"true"` / `"false"`.
 public struct RoutingProfile: Codable, Sendable, Equatable {
     public var id: UUID
@@ -347,7 +347,9 @@ public enum RoutingProfileStore {
 
     /// Добавить или обновить профиль. Совпадение по `id` или по непустому `name`.
     /// Активный профиль назначается только если до этого список был пуст.
-    public static func upsert(_ profile: RoutingProfile) throws {
+    /// - Returns: Canonical profile id after merge (for `setActiveProfile`).
+    @discardableResult
+    public static func upsert(_ profile: RoutingProfile) throws -> UUID {
         var doc = loadDocument()
         let hadNoProfiles = doc.profiles.isEmpty
         var p = profile
@@ -370,6 +372,7 @@ public enum RoutingProfileStore {
             doc.activeProfileId = p.id
         }
         try saveDocument(doc)
+        return p.id
     }
 
     public static func updateProfile(_ profile: RoutingProfile) throws {
@@ -386,6 +389,7 @@ public enum RoutingProfileStore {
             doc.activeProfileId = doc.profiles.first?.id
         }
         try saveDocument(doc)
+        GeoDataDownloader.forgetProfile(id: id)
     }
 
     /// Удалить все профили и файл документа (и зачистить legacy).

@@ -17,7 +17,7 @@ struct HomeConnectView: View {
     @AppStorage(ServerProbePreferences.methodKey) private var probeMethodRaw: String = ServerProbeService.ProbeMethod.tcpConnect.rawValue
     @AppStorage(ServerProbePreferences.displayStyleKey) private var probeDisplayStyleRaw: String = ServerProbeDisplayStyle.latency.rawValue
 
-    @State private var banner: String?
+    @State private var banners = StatusBannerCenter.shared
     @State private var showAdd = false
     /// Предзаполнение URL при открытии формы (например, из буфера).
     @State private var subscriptionAddPrefillURL: URL?
@@ -49,16 +49,20 @@ struct HomeConnectView: View {
         return subscriptions.first { $0.id == u } ?? subscriptions.first
     }
 
+    /// Строка, уникально идентифицирующая текущий активный узел (подписка + выбранный индекс + его имя).
+    /// Используется в `.onChange` как триггер для переотправки Live Activity /
+    /// Dynamic Island, когда пользователь сменил сервер без реконнекта.
+    private var activeNodeIdentitySignature: String {
+        guard let sub = activeSubscription, !sub.nodes.isEmpty else { return "" }
+        let index = min(max(0, sub.selectedNodeIndex), sub.nodes.count - 1)
+        return "\(sub.id.uuidString)#\(index)#\(sub.nodes[index].name)"
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: SharXTheme.Spacing.lg) {
                     connectHero
-
-                    if let banner {
-                        Text(banner)
-                            .sharxDangerBanner()
-                    }
 
                     if subscriptions.isEmpty {
                         emptyState
@@ -87,6 +91,9 @@ struct HomeConnectView: View {
                             .sharxPaletteIcon()
                     }
                     .accessibilityLabel("toolbar.settings")
+                }
+                ToolbarItem(placement: .principal) {
+                    statusBannerHost
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -117,6 +124,18 @@ struct HomeConnectView: View {
             }
             .onChange(of: activeVPNSubscriptionId) { _, _ in
                 refreshLiveActivitySharedPayload()
+                // Push the updated subscription/server name into a running
+                // Live Activity so Dynamic Island's country flag reflects the
+                // user's current selection without requiring a reconnect.
+                if vpn.status == .connected || vpn.status == .connecting || vpn.status == .reasserting {
+                    applyLiveActivity(status: vpn.status)
+                }
+            }
+            .onChange(of: activeNodeIdentitySignature) { _, _ in
+                refreshLiveActivitySharedPayload()
+                if vpn.status == .connected || vpn.status == .connecting || vpn.status == .reasserting {
+                    applyLiveActivity(status: vpn.status)
+                }
             }
             .sheet(isPresented: $showAdd, onDismiss: {
                 subscriptionAddPrefillURL = nil
@@ -545,9 +564,8 @@ struct HomeConnectView: View {
     }
 
     private func connectTapped() async {
-        banner = nil
         guard let sub = activeSubscription, !sub.nodes.isEmpty else {
-            banner = String(localized: "error.select_subscription_server")
+            banners.showError(String(localized: "error.select_subscription_server"))
             return
         }
         do {
@@ -555,16 +573,110 @@ struct HomeConnectView: View {
             try await vpn.ensureProfileConfigured()
             try await vpn.connect()
         } catch {
-            banner = error.localizedDescription
+            banners.showError(error.localizedDescription)
             TunnelActivityLog.shared.record(String(format: String(localized: "error.connect_failed_log_fmt"), error.localizedDescription))
         }
     }
 
+    /// Хост компактной статус-плашки для principal-слота toolbar'а
+    /// (между `gearshape.fill` и `plus.circle.fill`, над large-title
+    /// «SharX»). Когда `banners.current == nil` — ZStack пустой, слот
+    /// занимает нулевое пространство и не трогает layout.
+    @ViewBuilder
+    private var statusBannerHost: some View {
+        ZStack {
+            if let current = banners.current {
+                StatusBannerOverlay(item: current, compact: true) {
+                    banners.dismissCurrent()
+                }
+                .id(current.id)
+                .transition(
+                    .asymmetric(
+                        insertion: .move(edge: .top)
+                            .combined(with: .opacity)
+                            .combined(with: .scale(scale: 0.92, anchor: .top)),
+                        removal: .move(edge: .top)
+                            .combined(with: .opacity)
+                            .combined(with: .scale(scale: 0.92, anchor: .top))
+                    )
+                )
+            }
+        }
+        .animation(.spring(response: 0.45, dampingFraction: 0.82), value: banners.current?.id)
+    }
+
     private func refreshSubscription(_ entity: SubscriptionEntity) async {
+        let subName = entity.effectiveDisplayName
+        await performSubscriptionRefresh(entity, subscriptionName: subName, announceStart: true)
+    }
+
+    @MainActor
+    private func performSubscriptionRefresh(
+        _ entity: SubscriptionEntity,
+        subscriptionName: String,
+        announceStart: Bool
+    ) async {
+        let groupKey = "refresh-\(entity.id.uuidString)"
+        if announceStart {
+            banners.enqueue(
+                StatusBannerCenter.Item(
+                    groupKey: groupKey,
+                    style: .progress,
+                    message: SubscriptionRefreshNotice.inProgressMessage(for: subscriptionName),
+                    minDuration: 0.8
+                )
+            )
+        }
         do {
-            try await refresh.refresh(entity, context: modelContext)
+            let outcome = try await refresh.refresh(entity, context: modelContext) { event in
+                switch event {
+                case let .routingImported(name, change, becameActive):
+                    banners.enqueue(
+                        StatusBannerCenter.Item(
+                            style: .success,
+                            message: SubscriptionRefreshNotice.routingImportedMessage(
+                                profileName: name,
+                                change: change,
+                                becameActive: becameActive
+                            ),
+                            minDuration: 1.8
+                        )
+                    )
+                case .geoDownloadStarted:
+                    banners.enqueue(
+                        StatusBannerCenter.Item(
+                            groupKey: "geo-\(entity.id.uuidString)",
+                            style: .progress,
+                            message: SubscriptionRefreshNotice.geoInProgressMessage,
+                            minDuration: 0.8
+                        )
+                    )
+                case let .geoDownloadFinished(update):
+                    if let msg = SubscriptionRefreshNotice.geoFinishedMessage(update) {
+                        banners.enqueue(
+                            StatusBannerCenter.Item(
+                                groupKey: "geo-\(entity.id.uuidString)",
+                                style: .success,
+                                message: msg,
+                                minDuration: 1.8
+                            )
+                        )
+                    }
+                }
+            }
+            banners.enqueue(
+                StatusBannerCenter.Item(
+                    groupKey: groupKey,
+                    style: .success,
+                    message: SubscriptionRefreshNotice.completedMessage(
+                        subscriptionName: subscriptionName,
+                        nodeCount: outcome.nodeCount
+                    ),
+                    minDuration: 1.8
+                )
+            )
         } catch {
-            banner = Self.localizedFetchError(error)
+            banners.showError(Self.localizedFetchError(error))
         }
     }
 
@@ -594,18 +706,17 @@ struct HomeConnectView: View {
     }
 
     private func applyScannedSubscriptionCode(_ raw: String) {
-        banner = nil
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            banner = String(localized: "error.qr_empty")
+            banners.showError(String(localized: "error.qr_empty"))
             return
         }
         guard let url = URL(string: trimmed) else {
-            banner = String(localized: "error.qr_bad")
+            banners.showError(String(localized: "error.qr_bad"))
             return
         }
         let scheme = url.scheme?.lowercased() ?? ""
-        if scheme == "sharx" {
+        if DeepLinkParser.isSupportedScheme(url) {
             if let parsed = DeepLinkParser.parseAddSubscription(url) {
                 autoAddSubscription(url: parsed.url, name: parsed.name)
                 return
@@ -623,7 +734,7 @@ struct HomeConnectView: View {
             autoAddSubscription(url: httpsURL)
             return
         }
-        banner = String(localized: "error.qr_bad")
+        banners.showError(String(localized: "error.qr_bad"))
     }
 
     @MainActor
@@ -633,22 +744,25 @@ struct HomeConnectView: View {
             let interval = TimeInterval(sub.effectiveAutoRefreshIntervalSeconds)
             guard let last = sub.lastFetched else { continue }
             if now.timeIntervalSince(last) >= interval {
-                do {
-                    try await refresh.refresh(sub, context: modelContext)
-                } catch {
-                    TunnelActivityLog.shared.record(String(format: String(localized: "subscription.autorefresh_error_fmt"), sub.name, Self.localizedFetchError(error)))
-                }
+                // Auto-refresh не поднимает progress-баннер, чтобы не будить пользователя
+                // каждые N минут, но переиспользует тот же pipeline: если в ходе
+                // обновления реально что-то изменилось (импорт routing / обновление geo),
+                // соответствующие success-баннеры всё-таки покажутся.
+                await performSubscriptionRefresh(
+                    sub,
+                    subscriptionName: sub.effectiveDisplayName,
+                    announceStart: false
+                )
             }
         }
     }
 
     private func pasteSubscriptionFromClipboard() {
-        banner = nil
         guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
-            banner = String(localized: "error.clipboard_empty")
+            banners.showError(String(localized: "error.clipboard_empty"))
             return
         }
-        if let url = URL(string: raw), url.scheme?.lowercased() == "sharx" {
+        if let url = URL(string: raw), DeepLinkParser.isSupportedScheme(url) {
             if let parsed = DeepLinkParser.parseAddSubscription(url) {
                 autoAddSubscription(url: parsed.url, name: parsed.name)
                 return
@@ -659,7 +773,7 @@ struct HomeConnectView: View {
                 NotificationCenter.default.post(name: .sharxInternalDeepLinkOpen, object: url)
                 return
             }
-            banner = String(localized: "error.clipboard_bad_url")
+            banners.showError(String(localized: "error.clipboard_bad_url"))
             return
         }
         let parsed =
@@ -668,7 +782,7 @@ struct HomeConnectView: View {
         guard let url = parsed, let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme),
               url.host != nil
         else {
-            banner = String(localized: "error.clipboard_bad_url")
+            banners.showError(String(localized: "error.clipboard_bad_url"))
             return
         }
         autoAddSubscription(url: url)
@@ -680,7 +794,6 @@ struct HomeConnectView: View {
     /// hint (`sharx://add?name=`), then to the host, then to the localized default.
     /// On refresh failure the entity is removed and the error goes to the top banner.
     private func autoAddSubscription(url: URL, name: String? = nil) {
-        banner = nil
         let trimmedName = name?.trimmingCharacters(in: .whitespaces) ?? ""
         let displayName: String = {
             if !trimmedName.isEmpty { return trimmedName }
@@ -696,19 +809,17 @@ struct HomeConnectView: View {
             activeVPNSubscriptionId = entity.id.uuidString
         }
         let entityID = entity.id
-        Task {
-            do {
-                try await refresh.refresh(entity, context: modelContext)
-            } catch {
-                await MainActor.run {
-                    // Roll back so a failed fetch does not leave a broken card in the list.
-                    if let stale = subscriptions.first(where: { $0.id == entityID }) {
-                        modelContext.delete(stale)
-                    }
-                    if activeVPNSubscriptionId == entityID.uuidString {
-                        activeVPNSubscriptionId = subscriptions.first(where: { $0.id != entityID })?.id.uuidString ?? ""
-                    }
-                    banner = Self.localizedFetchError(error)
+        let subName = entity.effectiveDisplayName
+        Task { @MainActor in
+            await performSubscriptionRefresh(entity, subscriptionName: subName, announceStart: true)
+            // If the refresh hard-errored, the entity never saved `lastFetched`.
+            // Roll back so a failed fetch does not leave a broken card in the list.
+            if entity.lastFetched == nil {
+                if let stale = subscriptions.first(where: { $0.id == entityID }) {
+                    modelContext.delete(stale)
+                }
+                if activeVPNSubscriptionId == entityID.uuidString {
+                    activeVPNSubscriptionId = subscriptions.first(where: { $0.id != entityID })?.id.uuidString ?? ""
                 }
             }
         }
@@ -852,21 +963,27 @@ private struct SubscriptionCard: View {
                             .padding(SharXTheme.Spacing.md)
                     } else {
                         ForEach(Array(entity.nodes.enumerated()), id: \.element.id) { index, node in
+                            let isSelected = index == entity.selectedNodeIndex
+                            let accent = palette.accentColor(colorScheme: colorScheme)
+                            // Фон — мягкая заливка акцентного цвета темы. В светлой
+                            // схеме нужна чуть меньшая плотность, чем в тёмной,
+                            // иначе выделение «давит» на остальной контент.
+                            let highlightFill = accent.opacity(colorScheme == .dark ? 0.18 : 0.12)
                             Button {
                                 onSelectNode(index)
                             } label: {
                                 HStack(spacing: SharXTheme.Spacing.md - 4) {
-                                    Image(systemName: index == entity.selectedNodeIndex ? "checkmark.circle.fill" : "circle")
-                                        .font(.title3)
-                                        .foregroundStyle(index == entity.selectedNodeIndex ? Color.accentColor : .secondary)
-                                        .contentTransition(.identity)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(node.name)
-                                            .font(.body.weight(.medium))
+                                            .font(.body.weight(isSelected ? .semibold : .medium))
                                             .foregroundStyle(.primary)
                                         Text(node.kind.rawValue.uppercased())
                                             .font(.caption2)
-                                            .foregroundStyle(.tertiary)
+                                            .foregroundStyle(
+                                                isSelected
+                                                    ? AnyShapeStyle(accent)
+                                                    : AnyShapeStyle(HierarchicalShapeStyle.tertiary)
+                                            )
                                     }
                                     Spacer(minLength: SharXTheme.Spacing.sm)
                                     probeTrailingView(index: index)
@@ -874,11 +991,22 @@ private struct SubscriptionCard: View {
                                 .padding(.horizontal, SharXTheme.Spacing.cardPaddingH)
                                 .padding(.vertical, 12)
                                 .contentShape(Rectangle())
+                                .background(isSelected ? highlightFill : Color.clear)
+                                .overlay(alignment: .leading) {
+                                    if isSelected {
+                                        Rectangle()
+                                            .fill(accent)
+                                            .frame(width: 3)
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                                .animation(.easeInOut(duration: 0.18), value: isSelected)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                             if index < entity.nodes.count - 1 {
                                 Divider()
-                                    .padding(.leading, 52)
+                                    .padding(.leading, SharXTheme.Spacing.cardPaddingH)
                                     .opacity(0.28)
                             }
                         }

@@ -608,6 +608,26 @@ private struct SharXDangerBannerStyle: ViewModifier {
     }
 }
 
+private struct SharXSuccessBannerStyle: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content
+            .font(.subheadline)
+            .foregroundStyle(Color(red: 0.16, green: 0.58, blue: 0.30))
+            .padding(SharXTheme.Spacing.md - 2)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: SharXTheme.Radius.sm, style: .continuous)
+                    .fill(Color.green.opacity(colorScheme == .dark ? 0.18 : 0.12))
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: SharXTheme.Radius.sm, style: .continuous)
+                    .strokeBorder(Color.green.opacity(colorScheme == .dark ? 0.35 : 0.2), lineWidth: 1)
+            }
+    }
+}
+
 extension View {
     func sharxScreenBackground() -> some View {
         background { SharXScreenBackground() }
@@ -619,6 +639,10 @@ extension View {
 
     func sharxDangerBanner() -> some View {
         modifier(SharXDangerBannerStyle())
+    }
+
+    func sharxSuccessBanner() -> some View {
+        modifier(SharXSuccessBannerStyle())
     }
 
     /// `Form`/`List` в разделе маршрутизации: градиентный фон вместо системного grouped.

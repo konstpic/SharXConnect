@@ -1,13 +1,61 @@
 import Foundation
 import SwiftData
 
+/// Результат обновления подписки для вывода на UI («успех», «добавился профиль X» и т. п.).
+public struct SubscriptionRefreshOutcome: Sendable, Equatable {
+    public enum RoutingChange: Sendable, Equatable {
+        case added
+        case updated
+    }
+
+    public struct RoutingImport: Sendable, Equatable {
+        public let profileName: String
+        public let change: RoutingChange
+        public let mode: RoutingSubscriptionImportMode
+        public let becameActive: Bool
+    }
+
+    public var nodeCount: Int
+    public var routingImport: RoutingImport?
+    public var geoUpdate: GeoDataDownloader.Update?
+
+    public init(
+        nodeCount: Int,
+        routingImport: RoutingImport? = nil,
+        geoUpdate: GeoDataDownloader.Update? = nil
+    ) {
+        self.nodeCount = nodeCount
+        self.routingImport = routingImport
+        self.geoUpdate = geoUpdate
+    }
+}
+
+/// События, которые `refresh` эмитит по ходу работы. UI использует их для
+/// последовательной очереди баннеров: «Обновление подписки…» → «Подписка
+/// обновлена» → «Профиль маршрутизации…» → «Обновление геофайлов…» →
+/// «Гео-файлы обновлены».
+public enum SubscriptionRefreshEvent: Sendable {
+    case routingImported(
+        profileName: String,
+        change: SubscriptionRefreshOutcome.RoutingChange,
+        becameActive: Bool
+    )
+    case geoDownloadStarted
+    case geoDownloadFinished(GeoDataDownloader.Update)
+}
+
 @MainActor
 public final class SubscriptionRefreshService {
     private let fetcher = SubscriptionFetcher()
 
     public init() {}
 
-    public func refresh(_ entity: SubscriptionEntity, context: ModelContext) async throws {
+    @discardableResult
+    public func refresh(
+        _ entity: SubscriptionEntity,
+        context: ModelContext,
+        onEvent: @MainActor (SubscriptionRefreshEvent) -> Void = { _ in }
+    ) async throws -> SubscriptionRefreshOutcome {
         guard let url = URL(string: entity.sourceURLString) else {
             throw SubscriptionFetchError.invalidURL
         }
@@ -42,12 +90,45 @@ public final class SubscriptionRefreshService {
             entity.selectedNodeIndex = 0
         }
 
-        // Routing profile packaged inside subscription JSON (SharX-native extension).
-        if var routing = SubscriptionRoutingExtractor.extract(from: text) {
+        var routingImport: SubscriptionRefreshOutcome.RoutingImport?
+        var geoUpdate: GeoDataDownloader.Update?
+        // Routing: `routing` header / `#routing` (Happ / Incy), else last `*://routing/{add|onadd}/…` in plaintext, else JSON body.
+        if let resolved = Self.resolveSubscriptionRouting(merged: merged, plaintext: text) {
+            var routing = resolved.profile
             if routing.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 routing.name = entity.effectiveDisplayName
             }
-            try? RoutingProfileStore.upsert(routing)
+            let existed = Self.routingProfileExists(matching: routing)
+            if let savedId = try? RoutingProfileStore.upsert(routing) {
+                var becameActive = false
+                if resolved.mode == .onadd {
+                    try? RoutingProfileStore.setActiveProfile(id: savedId)
+                    try? RoutingProfileStore.setRoutingEnabled(true)
+                    becameActive = true
+                }
+                let change: SubscriptionRefreshOutcome.RoutingChange = existed ? .updated : .added
+                routingImport = SubscriptionRefreshOutcome.RoutingImport(
+                    profileName: routing.name,
+                    change: change,
+                    mode: resolved.mode,
+                    becameActive: becameActive
+                )
+                onEvent(
+                    .routingImported(
+                        profileName: routing.name,
+                        change: change,
+                        becameActive: becameActive
+                    )
+                )
+                let hasGeoSource = !routing.geoipURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    || !routing.geositeURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                if hasGeoSource {
+                    onEvent(.geoDownloadStarted)
+                    let update = await GeoDataDownloader.update(for: routing)
+                    geoUpdate = update
+                    onEvent(.geoDownloadFinished(update))
+                }
+            }
         }
 
         // Apply global routing toggle AFTER the routing profile has been upserted so
@@ -57,6 +138,45 @@ public final class SubscriptionRefreshService {
         }
 
         try context.save()
+
+        return SubscriptionRefreshOutcome(
+            nodeCount: nodes.count,
+            routingImport: routingImport,
+            geoUpdate: geoUpdate
+        )
+    }
+
+    private static func resolveSubscriptionRouting(
+        merged: [String: String],
+        plaintext: String
+    ) -> (profile: RoutingProfile, mode: RoutingSubscriptionImportMode)? {
+        if let raw = merged["routing"],
+           let parsed = RoutingSubscriptionAnnouncementParser.parse(raw),
+           let profile = try? RoutingAnnounceDecoder.decodeProfile(base64Payload: parsed.payload)
+        {
+            return (profile, parsed.mode)
+        }
+        if let parsed = RoutingSubscriptionAnnouncementParser.parseLastLink(fromPlaintext: plaintext),
+           let profile = try? RoutingAnnounceDecoder.decodeProfile(base64Payload: parsed.payload)
+        {
+            return (profile, parsed.mode)
+        }
+        if let profile = SubscriptionRoutingExtractor.extract(from: plaintext) {
+            return (profile, .add)
+        }
+        return nil
+    }
+
+    /// Матчится так же, как `RoutingProfileStore.upsert`: по id или по непустому имени.
+    private static func routingProfileExists(matching profile: RoutingProfile) -> Bool {
+        let doc = RoutingProfileStore.loadDocument()
+        if doc.profiles.contains(where: { $0.id == profile.id }) { return true }
+        let nameTrim = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !nameTrim.isEmpty else { return false }
+        return doc.profiles.contains {
+            $0.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                .caseInsensitiveCompare(nameTrim) == .orderedSame
+        }
     }
 
     private func applyDirectives(_ merged: [String: String], to entity: SubscriptionEntity) {

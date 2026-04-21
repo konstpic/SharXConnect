@@ -130,7 +130,7 @@ struct AddSubscriptionForm: View {
             urlString = url.absoluteString
             return
         }
-        if let parsed = URL(string: trimmed), parsed.scheme?.lowercased() == "sharx",
+        if let parsed = URL(string: trimmed), DeepLinkParser.isSupportedScheme(parsed),
            let add = DeepLinkParser.parseAddSubscription(parsed)
         {
             urlString = add.url.absoluteString
@@ -158,9 +158,66 @@ struct AddSubscriptionForm: View {
             sourceURLString: url.absoluteString
         )
         modelContext.insert(entity)
+        let banners = StatusBannerCenter.shared
+        let subName = entity.effectiveDisplayName
+        let groupKey = "refresh-\(entity.id.uuidString)"
+        banners.enqueue(
+            StatusBannerCenter.Item(
+                groupKey: groupKey,
+                style: .progress,
+                message: SubscriptionRefreshNotice.inProgressMessage(for: subName),
+                minDuration: 0.8
+            )
+        )
         Task {
             do {
-                try await refresh.refresh(entity, context: modelContext)
+                let outcome = try await refresh.refresh(entity, context: modelContext) { event in
+                    switch event {
+                    case let .routingImported(name, change, becameActive):
+                        banners.enqueue(
+                            StatusBannerCenter.Item(
+                                style: .success,
+                                message: SubscriptionRefreshNotice.routingImportedMessage(
+                                    profileName: name,
+                                    change: change,
+                                    becameActive: becameActive
+                                ),
+                                minDuration: 1.8
+                            )
+                        )
+                    case .geoDownloadStarted:
+                        banners.enqueue(
+                            StatusBannerCenter.Item(
+                                groupKey: "geo-\(entity.id.uuidString)",
+                                style: .progress,
+                                message: SubscriptionRefreshNotice.geoInProgressMessage,
+                                minDuration: 0.8
+                            )
+                        )
+                    case let .geoDownloadFinished(update):
+                        if let msg = SubscriptionRefreshNotice.geoFinishedMessage(update) {
+                            banners.enqueue(
+                                StatusBannerCenter.Item(
+                                    groupKey: "geo-\(entity.id.uuidString)",
+                                    style: .success,
+                                    message: msg,
+                                    minDuration: 1.8
+                                )
+                            )
+                        }
+                    }
+                }
+                banners.enqueue(
+                    StatusBannerCenter.Item(
+                        groupKey: groupKey,
+                        style: .success,
+                        message: SubscriptionRefreshNotice.completedMessage(
+                            subscriptionName: subName,
+                            nodeCount: outcome.nodeCount
+                        ),
+                        minDuration: 1.8
+                    )
+                )
                 await MainActor.run {
                     isSaving = false
                     onDone()

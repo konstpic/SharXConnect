@@ -129,6 +129,32 @@ struct SettingsView: View {
                     }
 
                     SharXSettingsCard(title: nil) {
+                        NavigationLink {
+                            SettingsURLSchemesView()
+                        } label: {
+                            HStack(alignment: .center, spacing: SharXTheme.Spacing.md) {
+                                VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm + 2) {
+                                    settingsCardSectionTitle("settings.url_schemes.section.title")
+                                    Text("settings.url_schemes.row.title")
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                    Text("settings.url_schemes.row.subtitle")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                                    .sharxPaletteIcon(.secondary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    SharXSettingsCard(title: nil) {
                         VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm + 2) {
                             settingsCardSectionTitle("settings.live_activity.section")
                             Toggle(isOn: $liveActivityEnabled) {

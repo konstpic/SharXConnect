@@ -169,58 +169,13 @@ struct RoutingGeoEditorView: View {
                 refreshFileInfo()
             }
         }
-        do {
-            _ = try AppGroupPaths.ensureContainer()
-        } catch {
-            await MainActor.run { downloadError = error.localizedDescription }
-            return
-        }
-        guard let geoDir = AppGroupPaths.geoDataDirectoryURL else {
-            await MainActor.run { downloadError = String(localized: "routing.geo.no_app_dir") }
-            return
-        }
-        do {
-            try FileManager.default.createDirectory(at: geoDir, withIntermediateDirectories: true)
-        } catch {
-            await MainActor.run { downloadError = error.localizedDescription }
-            return
-        }
-        let gip = geoipURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        let gsite = geositeURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !gip.isEmpty {
-            if let err = await Self.download(from: gip, to: geoDir.appendingPathComponent("geoip.dat", isDirectory: false)) {
-                await MainActor.run { downloadError = err }
-                return
-            }
-        }
-        if !gsite.isEmpty {
-            if let err = await Self.download(from: gsite, to: geoDir.appendingPathComponent("geosite.dat", isDirectory: false)) {
-                await MainActor.run { downloadError = err }
-                return
-            }
-        }
-    }
-
-    private static func download(from urlString: String, to dest: URL) async -> String? {
-        guard let url = URL(string: urlString), let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
-            return String(localized: "routing.geo.bad_url")
-        }
-        do {
-            let (tmp, response) = try await URLSession.shared.download(from: url)
-            if let http = response as? HTTPURLResponse, !(200 ... 299).contains(http.statusCode) {
-                return String(format: String(localized: "routing.geo.http_status_fmt"), http.statusCode)
-            }
-            let parent = dest.deletingLastPathComponent()
-            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
-            if FileManager.default.fileExists(atPath: dest.path) {
-                try FileManager.default.removeItem(at: dest)
-            }
-            // Временный файл из download может быть удалён сразу после возврата API — копируем, не переносим.
-            try FileManager.default.copyItem(at: tmp, to: dest)
-            try? FileManager.default.removeItem(at: tmp)
-            return nil
-        } catch {
-            return error.localizedDescription
+        guard var profile = RoutingProfileStore.loadDocument().profiles.first(where: { $0.id == profileId }) else { return }
+        profile.geoipURL = geoipURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        profile.geositeURL = geositeURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Manual download ⇒ always re-fetch even if URLs/lastUpdated haven't changed.
+        let update = await GeoDataDownloader.update(for: profile, force: true)
+        if let first = update.errors.first {
+            await MainActor.run { downloadError = first }
         }
     }
 }

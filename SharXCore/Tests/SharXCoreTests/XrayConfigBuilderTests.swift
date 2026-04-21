@@ -63,6 +63,20 @@ struct XrayConfigBuilderTests {
         let stream = try #require(proxy["streamSettings"] as? [String: Any])
         let sock = try #require(stream["sockopt"] as? [String: Any])
         #expect(sock["dialerProxy"] as? String == XrayConfigBuilder.fragmentDialerTag)
+        // xray-core `Int32Range.UnmarshalJSON` принимает `"A-B"` / `"A"`,
+        // но НЕ объект `{from,to}`. Фиксируем строковый формат, чтобы
+        // регрессия не возвращала падение freedom outbound при старте.
+        let fragOutbound = try #require(outbounds.first { ($0["tag"] as? String) == XrayConfigBuilder.fragmentDialerTag })
+        let settings = try #require(fragOutbound["settings"] as? [String: Any])
+        let fragment = try #require(settings["fragment"] as? [String: Any])
+        #expect(fragment["length"] as? String == "100-200")
+        #expect(fragment["interval"] as? String == "10-20")
+        #expect(fragment["maxSplit"] as? String == "1-3")
+        #expect(fragment["packets"] as? String == "tlshello")
+        // tcpNoDelay обязателен, иначе ядро склеивает фрагменты (см.
+        // XTLS/Xray-core #2021). Без этого фрагментация работает
+        // непредсказуемо, а DPI успешно ловит ClientHello.
+        #expect(sock["tcpNoDelay"] as? Bool == true)
     }
 
     @Test("TLS fragment with noise includes noises array on freedom outbound")
@@ -92,6 +106,12 @@ struct XrayConfigBuilderTests {
         let noises = try #require(settings["noises"] as? [[String: Any]])
         #expect(noises.count == 1)
         #expect((noises[0]["type"] as? String)?.lowercased() == "rand")
+        #expect(noises[0]["packet"] as? String == "40-80")
+        #expect(noises[0]["delay"] as? String == "5-15")
+        // `applyTo` — sing-box'овская опция; xray-core её не знает, и
+        // наличие поля ломает парс в strict-режимах. Тест гарантирует,
+        // что мы никогда её не отдаём.
+        #expect(noises[0]["applyTo"] == nil)
     }
 
     @Test("validator rejects extra socks inbound")

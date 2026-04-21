@@ -46,6 +46,14 @@ enum XrayTunnelOutboundFactory: Sendable {
         if net == "hysteria" { return }
         var sockopt = stream["sockopt"] as? [String: Any] ?? [:]
         sockopt["dialerProxy"] = XrayConfigBuilder.fragmentDialerTag
+        // Авторы freedom-фрагментатора в XTLS/Xray-core #2021 явно требуют
+        // включать `tcpNoDelay`: без него Nagle-алгоритм ядра склеивает
+        // исходящие фрагменты обратно в один сегмент и вся затея с
+        // обходом DPI теряет смысл. При `dialerProxy` это особенно
+        // критично — иначе получается «прокси включён, но трафик идёт
+        // как будто фрагментации нет», DPI блокирует SNI на первом же
+        // хэндшейке и соединение рвётся.
+        sockopt["tcpNoDelay"] = true
         stream["sockopt"] = sockopt
         outbound["streamSettings"] = stream
     }
@@ -382,8 +390,12 @@ enum XrayTunnelOutboundFactory: Sendable {
         }
 
         if dialThroughFragment {
+            // См. комментарий к `applyDialerProxy` — `tcpNoDelay: true`
+            // критичен, иначе ядро Linux/Darwin склеит фрагменты и DPI
+            // снова увидит целый ClientHello.
             streamSettings["sockopt"] = [
                 "dialerProxy": XrayConfigBuilder.fragmentDialerTag,
+                "tcpNoDelay": true,
             ]
         }
 

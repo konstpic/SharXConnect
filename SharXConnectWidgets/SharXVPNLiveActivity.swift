@@ -33,10 +33,23 @@ struct SharXVPNLiveActivity: Widget {
                 }
             } compactLeading: {
                 if diVisible {
-                    Image(systemName: compactStatusGlyph(for: context.state.statusKind))
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(statusTint(for: context.state.statusKind))
-                        .imageScale(.medium)
+                    // Когда туннель подключён — в compactLeading показываем
+                    // флаг страны выбранной конфигурации. Это основной слот,
+                    // который пользователь видит постоянно (compactTrailing
+                    // в `.connected` занят таймером сессии). Если флаг не
+                    // получилось извлечь из имени узла — фолбек на иконку
+                    // статуса (shield), чтобы Dynamic Island не был пустым.
+                    if context.state.statusKind == .connected,
+                       let flag = context.state.countryFlag
+                    {
+                        Text(flag)
+                            .font(.caption)
+                    } else {
+                        Image(systemName: compactStatusGlyph(for: context.state.statusKind))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(statusTint(for: context.state.statusKind))
+                            .imageScale(.medium)
+                    }
                 } else {
                     EmptyView()
                 }

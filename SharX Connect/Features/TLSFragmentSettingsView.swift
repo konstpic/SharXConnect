@@ -85,6 +85,24 @@ struct TLSFragmentSettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
+                Menu {
+                    Section("tls.presets.section") {
+                        ForEach(TLSFragmentParameterGenerator.BrowserPreset.allCases) { preset in
+                            Button {
+                                applyFormState(TLSFragmentParameterGenerator.preset(preset))
+                            } label: {
+                                Label(
+                                    LocalizedStringKey(preset.localizationKey),
+                                    systemImage: presetSystemImage(for: preset)
+                                )
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "wand.and.stars")
+                }
+                .accessibilityLabel("tls.a11y.presets")
+
                 Button {
                     applyFormState(TLSFragmentParameterGenerator.randomized())
                 } label: {
@@ -129,6 +147,18 @@ struct TLSFragmentSettingsView: View {
                 }
             }
         )
+    }
+
+    private func presetSystemImage(for preset: TLSFragmentParameterGenerator.BrowserPreset) -> String {
+        switch preset {
+        case .happDefault: return "gear"
+        case .chrome: return "globe"
+        case .firefox: return "flame"
+        case .safari: return "safari"
+        case .edge: return "shield.lefthalf.filled"
+        case .aggressive: return "bolt.fill"
+        case .stealthTLS: return "eye.slash"
+        }
     }
 
     private func applyFormState(_ s: TLSFragmentParameterGenerator.FormState) {

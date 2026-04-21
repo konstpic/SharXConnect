@@ -47,7 +47,8 @@ struct RootTabView: View {
                 NavigationStack {
                     RoutingImportConfirmView(profile: item.profile) {
                         do {
-                            try RoutingProfileStore.upsert(item.profile)
+                            _ = try RoutingProfileStore.upsert(item.profile)
+                            Task.detached { await GeoDataDownloader.update(for: item.profile) }
                             pendingRouting = nil
                         } catch {
                             routingImportError = error.localizedDescription

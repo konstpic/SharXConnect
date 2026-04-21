@@ -8,10 +8,12 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>sharx</string>
+			<string>com.sharxapps.connect.urlscheme</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>sharx</string>
+				<string>happ</string>
+				<string>incy</string>
 			</array>
 		</dict>
 	</array>

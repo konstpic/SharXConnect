@@ -38,13 +38,31 @@ enum LibXrayTunnel {
         let json = try injectingTunInterfaceNameIfNeeded(rawJSON)
         do {
             try run(configJSON: json, datDir: datDir)
-        } catch let LibXrayTunnelError.libError(message)
-            where message.localizedCaseInsensitiveContains("operation not permitted")
-        {
-            // На всякий случай: если gVisor-стек упал с EPERM, пробуем system-стек.
-            let fallbackJSON = try rewritingTunStack(json, stack: "system")
-            NSLog("SharX: LibXray fallback to tun stack system after EPERM on gvisor")
-            try run(configJSON: fallbackJSON, datDir: datDir)
+        } catch let LibXrayTunnelError.libError(message) {
+            // xray-core после любого провала инициализации ядра оставляет у себя
+            // флаг «initialized once», и следующий `RunXrayFromJSON` в том же
+            // процессе сразу падает с «invalid reuse after initialization
+            // failure». Поэтому перед ЛЮБОЙ повторной попыткой обязательно
+            // зовём `StopXray` — только так core отдаёт свой `app.Lifecycle` и
+            // становится пригодным для нового старта.
+            let lower = message.lowercased()
+            let isEPERM = lower.contains("operation not permitted")
+            let isDirtyInit = lower.contains("invalid reuse after initialization failure")
+            guard isEPERM || isDirtyInit else {
+                throw LibXrayTunnelError.libError(message)
+            }
+            stopBestEffort()
+            if isEPERM {
+                // gVisor-стек упал с EPERM → пробуем system-стек.
+                let fallbackJSON = try rewritingTunStack(json, stack: "system")
+                NSLog("SharX: LibXray fallback to tun stack system after EPERM on gvisor")
+                try run(configJSON: fallbackJSON, datDir: datDir)
+            } else {
+                // Грязный повторный старт: конфиг тот же, просто нужно было
+                // сначала корректно снести ядро. Один ретрай.
+                NSLog("SharX: LibXray retry after dirty-init error: \(message)")
+                try run(configJSON: json, datDir: datDir)
+            }
         }
     }
 

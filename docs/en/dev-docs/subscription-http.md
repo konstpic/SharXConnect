@@ -15,7 +15,7 @@ Every header the client sends with a subscription GET:
 | `x-hwid` | Stable device id (hex, 32 chars) | `SubscriptionDeviceHeaders` | yes |
 | `x-device-os` | `iOS` \| `macOS` \| `Unknown` | `SubscriptionDeviceHeaders` | yes |
 | `x-ver-os` | OS version (`18.2`, `26.0.1`) | `SubscriptionDeviceHeaders` | yes |
-| `x-device-model` | `hw.machine` (`iPhone15,2`, `arm64` in the simulator) | `SubscriptionDeviceHeaders` | yes |
+| `x-device-model` | Marketing name (`iPhone 14 Pro Max`, `iPad Pro 11-inch (M4)`); in the simulator uses `SIMULATOR_MODEL_IDENTIFIER`; unknown identifiers fall back to raw `hw.machine` | `SubscriptionDeviceHeaders.deviceModelName` | yes |
 | `X-SharX-Refresh-Planned-Seconds` | Seconds until the next scheduled refresh | `SubscriptionRefreshService.refresh` | only when auto-refresh is enabled on the subscription |
 
 ### `Accept: */*`

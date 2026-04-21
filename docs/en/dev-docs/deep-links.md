@@ -1,10 +1,26 @@
 # Deep-Links
 
-The app registers a single URL scheme — **`sharx://`** (see `CFBundleURLTypes`
-in `AppInfo.plist`). Links with this scheme open from Safari, Mail, Telegram,
-QR codes and any other iOS/macOS source that can hand a URL to the system.
+The app registers several URL schemes (see `CFBundleURLTypes` in
+`AppInfo.plist`):
+
+| Scheme | Role |
+| --- | --- |
+| `sharx://` | Primary SharX Connect scheme. Used by internal QR codes and by the docs. |
+| `happ://` | Community alias, same deep-link shapes. Useful when migrating a user from Happ. |
+| `incy://` | Community alias, same deep-link shapes. Useful when migrating a user from Incy. |
+
+The list is kept in one place — `DeepLinkParser.supportedSchemes`. The same
+list is shown to the user under **Settings → Supported URL schemes** (with
+tap-to-copy templates).
+
+Links with any of these schemes open from Safari, Mail, Telegram, QR codes
+and any other iOS/macOS source that can hand a URL to the system.
 
 Handler: `RootTabView.handleDeepLink(_:)`. Parser: `DeepLinkParser`.
+
+> All examples below use `sharx://`, but each of them works identically
+> with `happ://` and `incy://` — the parser iterates over
+> `supportedSchemes` and resolves the host/path regardless of the prefix.
 
 ---
 
