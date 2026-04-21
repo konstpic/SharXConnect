@@ -1,11 +1,16 @@
-// Весь файл — iOS-only: `SharXVPNLiveActivityBroker` живёт под
-// `#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(ActivityKit)`
-// (на Mac Catalyst `ActivityAttributes` не доступен, а на macOS половина
-// ActivityKit API отсутствует и не компилится). Главный бинарь и
-// widget-extension — оба iOS-only, поэтому ограничения не теряем,
-// но зато `swift test` на macOS-хосте продолжает собираться без
-// «cannot find LiveActivityBroker in scope».
-#if os(iOS) && !targetEnvironment(macCatalyst)
+// Файл активен на iOS iPhone/iPad **и** на Mac Catalyst. Mac Catalyst —
+// это тоже `os(iOS)`, и как раз там SharX Connect живёт вторым таргетом
+// (ярлык на Dock'е macOS). Единственное, чего на Mac Catalyst нет —
+// ActivityKit (`ActivityAttributes` помечен `@available(macCatalyst,
+// unavailable)`), поэтому вызовы `SharXVPNLiveActivityBroker` завёрнуты
+// отдельным `#if canImport(ActivityKit) && !targetEnvironment(macCatalyst)`
+// guard'ом внутри `perform()`.
+//
+// На «чистом» macOS (не Catalyst) файл целиком выключен, чтобы
+// `swift test` на macOS-хосте собирался без «cannot find
+// SharXVPNLiveActivityBroker in scope» — этот таргет в `swift test`
+// линкуется как `arm64-apple-macos*` и там intent не нужен.
+#if os(iOS)
 import AppIntents
 import Foundation
 @preconcurrency import NetworkExtension
@@ -75,7 +80,7 @@ public struct SharXVPNToggleIntent: SetValueIntent, LiveActivityIntent {
                 "metadata loaded: sub=\(meta?.subscriptionName ?? "<nil>") srv=\(meta?.serverName ?? "<nil>")",
                 prefix: "[intent] "
             )
-            SharXVPNLiveActivityBroker.apply(
+            applyLiveActivityIfAvailable(
                 statusKind: .connecting,
                 subscriptionName: meta?.subscriptionName,
                 serverName: meta?.serverName,
@@ -88,21 +93,21 @@ public struct SharXVPNToggleIntent: SetValueIntent, LiveActivityIntent {
             )
             switch final {
             case .connected:
-                SharXVPNLiveActivityBroker.apply(
+                applyLiveActivityIfAvailable(
                     statusKind: .connected,
                     subscriptionName: meta?.subscriptionName,
                     serverName: meta?.serverName,
                     connectedAt: Date()
                 )
             case .reasserting:
-                SharXVPNLiveActivityBroker.apply(
+                applyLiveActivityIfAvailable(
                     statusKind: .reasserting,
                     subscriptionName: meta?.subscriptionName,
                     serverName: meta?.serverName,
                     connectedAt: nil
                 )
             case .disconnecting, .disconnected, .invalid:
-                SharXVPNLiveActivityBroker.endAll()
+                endAllLiveActivitiesIfAvailable()
             case .connecting:
                 // Таймаут — основное приложение доработает апдейт,
                 // когда юзер его откроет; пока оставляем `.connecting`.
@@ -113,9 +118,36 @@ public struct SharXVPNToggleIntent: SetValueIntent, LiveActivityIntent {
         } else {
             try await provider.stopVPN()
             WidgetExtensionLogger.log("stopVPN called", prefix: "[intent] ")
-            SharXVPNLiveActivityBroker.endAll()
+            endAllLiveActivitiesIfAvailable()
         }
         return .result()
+    }
+
+    /// Прокси к `SharXVPNLiveActivityBroker.apply`, безопасный для
+    /// Mac Catalyst: ActivityKit-брокер живёт под
+    /// `#if os(iOS) && !targetEnvironment(macCatalyst) && canImport(ActivityKit)`,
+    /// поэтому на Catalyst-таргете его просто нет, и звать нечего.
+    /// На iOS — обычный делегат к брокеру.
+    private func applyLiveActivityIfAvailable(
+        statusKind: SharXVPNActivityStatusKindProxy,
+        subscriptionName: String?,
+        serverName: String?,
+        connectedAt: Date?
+    ) {
+        #if canImport(ActivityKit) && !targetEnvironment(macCatalyst)
+        SharXVPNLiveActivityBroker.apply(
+            statusKind: statusKind.bridged,
+            subscriptionName: subscriptionName,
+            serverName: serverName,
+            connectedAt: connectedAt
+        )
+        #endif
+    }
+
+    private func endAllLiveActivitiesIfAvailable() {
+        #if canImport(ActivityKit) && !targetEnvironment(macCatalyst)
+        SharXVPNLiveActivityBroker.endAll()
+        #endif
     }
 
     private func describe(_ status: NEVPNStatus) -> String {
@@ -251,6 +283,33 @@ public final class SharXVPNControlProviderImpl: Sendable {
     }
 }
 
+/// Нейтральный «зеркальный» enum для статуса Live Activity, доступный
+/// в том числе на Mac Catalyst, где `SharXVPNActivityAttributes` не
+/// компилируется (ActivityKit там помечен
+/// `@available(macCatalyst, unavailable)`). На iOS-iPhone/iPad
+/// `bridged` возвращает «настоящий» `StatusKind`, и брокер запускает
+/// Live Activity как обычно; на Mac Catalyst этот enum просто
+/// пробрасывается и никуда не используется, т.к. вызовы брокера
+/// выключены `#if`-guard'ами.
+enum SharXVPNActivityStatusKindProxy {
+    case connecting
+    case connected
+    case reasserting
+    case disconnecting
+
+    #if canImport(ActivityKit) && !targetEnvironment(macCatalyst)
+    @available(iOS 16.2, *)
+    var bridged: SharXVPNActivityAttributes.ContentState.StatusKind {
+        switch self {
+        case .connecting: return .connecting
+        case .connected: return .connected
+        case .reasserting: return .reasserting
+        case .disconnecting: return .disconnecting
+        }
+    }
+    #endif
+}
+
 public enum SharXVPNControlError: LocalizedError {
     case profileNotConfigured
 
@@ -266,4 +325,4 @@ public enum SharXVPNControlError: LocalizedError {
     }
 }
 
-#endif // os(iOS) && !targetEnvironment(macCatalyst)
+#endif // os(iOS)

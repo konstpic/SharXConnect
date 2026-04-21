@@ -19,6 +19,26 @@
 	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
+	<!--
+	Export-compliance declaration (App Store Connect «Encryption Documentation»).
+	Setting `ITSAppUsesNonExemptEncryption = false` tells App Store Connect that
+	the app only uses encryption that is **exempt** from US EAR §740.17 / §742.15(b):
+	* standard TLS/HTTPS inside Apple-provided APIs (URLSession, Network.framework),
+	* open-source, publicly-available crypto inside xray-core / LibXray (ChaCha20,
+	  AES-GCM, Curve25519, X25519, Ed25519) — these are «publicly available» per
+	  §742.15(b)(4) and require no ERN.
+	The app does **not** implement any proprietary or non-standard cryptography,
+	does **not** add new encryption on top of TLS, and does **not** provide
+	encryption as a feature to end users beyond the tunnel itself — which is
+	covered by the exemption for mass-market products using standard crypto.
+	With this key set, App Store Connect skips both the US encryption
+	questionnaire and the follow-up France-distribution declaration
+	(«Déclaration de moyens de cryptologie»), since that form is only shown
+	when the US answer indicates non-exempt encryption.
+	See: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
+	-->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSVPNUsageDescription</key>
 	<string>SharX Connect routes network traffic through your selected secure subscription.</string>
 	<key>NSSupportsLiveActivities</key>

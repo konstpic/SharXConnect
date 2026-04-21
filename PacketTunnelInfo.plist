@@ -2,6 +2,16 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!--
+	Экспортная декларация шифрования. Нужно проставить не только в главном
+	бандле, но и во всех встроенных extension-бандлах — при архиве App Store
+	Connect проверяет каждый Info.plist отдельно и при отсутствии ключа снова
+	спрашивает про шифрование/экспорт во Францию. PacketTunnel использует
+	только стандартное шифрование: TLS из Network.framework + открытые
+	алгоритмы xray-core (см. AppInfo.plist для полного обоснования).
+	-->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
