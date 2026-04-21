@@ -14,7 +14,7 @@ struct RoutingDNSEditorView: View {
     @State private var domesticDNSDomain = ""
     @State private var domesticDNSIP = ""
     @State private var dnsHostsText = ""
-    @State private var saveError: String?
+    @State private var banners = StatusBannerCenter.shared
 
     var body: some View {
         Form {
@@ -59,20 +59,11 @@ struct RoutingDNSEditorView: View {
             }
         }
         .sharxRoutingFormSurface()
+        .sharxStatusBannerPresenter()
         .navigationTitle("routing.dns.nav")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             load()
-        }
-        .alert("common.error", isPresented: Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { saveError = nil }
-        } message: {
-            if let saveError {
-                Text(saveError)
-            }
         }
     }
 
@@ -101,7 +92,7 @@ struct RoutingDNSEditorView: View {
             onSaved()
             dismiss()
         } catch {
-            saveError = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 

@@ -9,8 +9,8 @@ struct AddSubscriptionForm: View {
     @State private var name: String
     @State private var urlString: String
     @State private var isSaving = false
-    @State private var errorMessage: String?
     @State private var showQRScanner = false
+    @State private var banners = StatusBannerCenter.shared
 
     private let onDone: () -> Void
     private let refresh = SubscriptionRefreshService()
@@ -36,22 +36,6 @@ struct AddSubscriptionForm: View {
             }
             .listRowBackground(Color.clear)
 
-            if let errorMessage {
-                Section {
-                    Text(errorMessage)
-                        .sharxDangerBanner()
-                        .listRowInsets(
-                            EdgeInsets(
-                                top: SharXTheme.Spacing.sm,
-                                leading: SharXTheme.Spacing.screenHorizontal,
-                                bottom: SharXTheme.Spacing.sm,
-                                trailing: SharXTheme.Spacing.screenHorizontal
-                            )
-                        )
-                        .listRowBackground(Color.clear)
-                }
-            }
-
             Section {
                 Button(action: save) {
                     HStack {
@@ -75,6 +59,7 @@ struct AddSubscriptionForm: View {
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
         .sharxScreenBackground()
+        .sharxStatusBannerPresenter()
         .navigationTitle("add_subscription.title")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -123,7 +108,7 @@ struct AddSubscriptionForm: View {
     private func applyScannedURL(_ raw: String) {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            errorMessage = String(localized: "error.qr_empty")
+            banners.showError(String(localized: "error.qr_empty"))
             return
         }
         if let url = URL(string: trimmed), ["http", "https"].contains(url.scheme?.lowercased() ?? ""), url.host != nil {
@@ -141,16 +126,15 @@ struct AddSubscriptionForm: View {
             urlString = url.absoluteString
             return
         }
-        errorMessage = String(localized: "add_subscription.error.qr_bad")
+        banners.showError(String(localized: "add_subscription.error.qr_bad"))
     }
 
     private func save() {
         guard let url = URL(string: urlString.trimmingCharacters(in: .whitespaces)) else {
-            errorMessage = String(localized: "add_subscription.error.bad_url")
+            banners.showError(String(localized: "add_subscription.error.bad_url"))
             return
         }
         isSaving = true
-        errorMessage = nil
         let trimmedName = name.trimmingCharacters(in: .whitespaces)
         let defaultName = String(localized: "subscription.default_name")
         let entity = SubscriptionEntity(
@@ -158,7 +142,6 @@ struct AddSubscriptionForm: View {
             sourceURLString: url.absoluteString
         )
         modelContext.insert(entity)
-        let banners = StatusBannerCenter.shared
         let subName = entity.effectiveDisplayName
         let groupKey = "refresh-\(entity.id.uuidString)"
         banners.enqueue(
@@ -226,7 +209,8 @@ struct AddSubscriptionForm: View {
             } catch {
                 await MainActor.run {
                     isSaving = false
-                    errorMessage = error.localizedDescription
+                    modelContext.delete(entity)
+                    banners.showError(error.localizedDescription)
                 }
             }
         }

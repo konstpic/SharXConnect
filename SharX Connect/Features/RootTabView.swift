@@ -1,3 +1,4 @@
+import NetworkExtension
 import SharXCore
 import SwiftData
 import SwiftUI
@@ -15,7 +16,7 @@ struct RootTabView: View {
     @State private var vpn = VPNManager()
     @State private var pendingAdd: PendingAdd?
     @State private var pendingRouting: PendingRouting?
-    @State private var routingImportError: String?
+    @State private var banners = StatusBannerCenter.shared
 
     var body: some View {
         HomeConnectView()
@@ -51,25 +52,13 @@ struct RootTabView: View {
                             Task.detached { await GeoDataDownloader.update(for: item.profile) }
                             pendingRouting = nil
                         } catch {
-                            routingImportError = error.localizedDescription
                             pendingRouting = nil
+                            banners.showError(error.localizedDescription)
                         }
                     } onCancel: {
                         pendingRouting = nil
                     }
                 }
-            }
-        }
-        .alert("root.error.routing_title", isPresented: Binding(
-            get: { routingImportError != nil },
-            set: { if !$0 { routingImportError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) {
-                routingImportError = nil
-            }
-        } message: {
-            if let routingImportError {
-                Text(routingImportError)
             }
         }
     }
@@ -80,14 +69,51 @@ struct RootTabView: View {
                 let profile = try RoutingAnnounceDecoder.decodeProfile(base64Payload: payload)
                 pendingRouting = PendingRouting(profile: profile)
             } catch let e as RoutingAnnounceError {
-                routingImportError = Self.routingErrorMessage(e)
+                banners.showError(Self.routingErrorMessage(e))
             } catch {
-                routingImportError = error.localizedDescription
+                banners.showError(error.localizedDescription)
             }
+            return
+        }
+        if let command = DeepLinkParser.parseTunnelCommand(url) {
+            runTunnelCommand(command)
             return
         }
         if let parsed = DeepLinkParser.parseAddSubscription(url) {
             pendingAdd = PendingAdd(url: parsed.url, name: parsed.name)
+        }
+    }
+
+    /// Исполняет `sharx://{connect|disconnect|toggle}` деп-линк. Запуск/стоп
+    /// туннеля — это уже VPNManager, мы просто решаем направление: для `toggle`
+    /// смотрим текущий статус. На ошибки (например, нет активной подписки
+    /// или симулятор без VPN) уводим в штатный баннер сверху, как при
+    /// обычном тапе кнопки Connect — из URL-команды пользователь получит то
+    /// же сообщение, что увидел бы вручную.
+    private func runTunnelCommand(_ command: DeepLinkParser.TunnelCommand) {
+        let effective: DeepLinkParser.TunnelCommand = {
+            guard command == .toggle else { return command }
+            switch vpn.status {
+            case .connected, .connecting, .reasserting:
+                return .disconnect
+            default:
+                return .connect
+            }
+        }()
+        switch effective {
+        case .connect:
+            Task {
+                do {
+                    try await vpn.connect()
+                } catch {
+                    banners.showError(error.localizedDescription)
+                }
+            }
+        case .disconnect:
+            Task { await vpn.disconnect() }
+        case .toggle:
+            // Уже разрешили выше.
+            break
         }
     }
 

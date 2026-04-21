@@ -202,6 +202,48 @@ struct MultiProtocolSubscriptionTests {
         #expect(ep?.1 == 10003)
     }
 
+    /// Ровно те три ссылки, которые пользователь пытался вставить из буфера в
+    /// 1.2-билде (`vless://…ws`, `trojan://…ws`, `vless://…grpc`), с длинным
+    /// fragment'ом, содержащим emoji-флаг и кириллицу. Проверяем, что:
+    /// 1. одиночный share-link парсится в ровно один узел ожидаемого типа;
+    /// 2. все три ссылки, склеенные через перевод строки (как было в буфере),
+    ///    дают три узла — именно так их увидит `SubscriptionRefreshService`,
+    ///    когда отработает новая inline-ветка refresh для
+    ///    «не-HTTP» `sourceURLString`.
+    @Test("Clipboard paste: single and multi-link plaintext with emoji fragment")
+    func clipboardPlaintextWithEmojiFragment() throws {
+        let vlessWS =
+            "vless://4618ca64-f0f7-4f09-b485-d583b0cb31e6@panel.konstpic.ru:10002?encryption=none&type=ws&path=%2Fvlessws&security=none#%F0%9F%87%B3%F0%9F%87%B1%D0%9F%D1%80%D1%8F%D0%BC%D0%BE%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%201"
+        let trojanWS =
+            "trojan://nnZBYRvRxto1k_powoVf1DBqkdmqGZ@panel.konstpic.ru:10003?type=ws&path=%2Ftrojanws&security=none#%F0%9F%87%B3%F0%9F%87%B1%D0%9F%D1%80%D1%8F%D0%BC%D0%BE%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%202"
+        let vlessGRPC =
+            "vless://4618ca64-f0f7-4f09-b485-d583b0cb31e6@fin.konstpic.ru:10012?encryption=none&type=grpc&serviceName=vlessgrpc&mode=gun&security=none#%F0%9F%87%AB%F0%9F%87%AE%D0%9F%D1%80%D1%8F%D0%BC%D0%BE%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%206%20"
+
+        let vlessWSNodes = try SubscriptionParser.parse(plaintext: vlessWS)
+        #expect(vlessWSNodes.count == 1)
+        #expect(vlessWSNodes[0].kind == .vless)
+
+        let trojanWSNodes = try SubscriptionParser.parse(plaintext: trojanWS)
+        #expect(trojanWSNodes.count == 1)
+        #expect(trojanWSNodes[0].kind == .trojan)
+
+        let vlessGRPCNodes = try SubscriptionParser.parse(plaintext: vlessGRPC)
+        #expect(vlessGRPCNodes.count == 1)
+        #expect(vlessGRPCNodes[0].kind == .vless)
+
+        let joined = [vlessWS, trojanWS, vlessGRPC].joined(separator: "\n\n")
+        let all = try SubscriptionParser.parse(plaintext: joined)
+        #expect(all.count == 3)
+        #expect(Set(all.map(\.kind)) == Set([.vless, .trojan]))
+
+        // Каждая ссылка должна давать валидный Xray-конфиг через обычный pipeline —
+        // inline-refresh использует тот же самый `XrayConfigBuilder.buildJSON`.
+        for nodes in [vlessWSNodes, trojanWSNodes, vlessGRPCNodes, all] {
+            let cfg = try XrayConfigBuilder.buildJSON(nodes: nodes, selectedIndex: 0, routingProfile: nil)
+            try XrayGeneratedConfigValidator.validateSharXTunnelConfigJSON(cfg)
+        }
+    }
+
     @Test("Trojan with space in password parses and validates")
     func trojanSpaceInPasswordManualParse() throws {
         let line = "trojan://sec ret@trojan.example.org:443?sni=trojan.example.org"

@@ -10,6 +10,10 @@ import Foundation
 import ActivityKit
 #endif
 
+#if os(iOS) && canImport(WidgetKit)
+import WidgetKit
+#endif
+
 /// Метаданные «последней известной VPN-сессии».
 ///
 /// Записываются main-app'ом каждый раз, когда пользователь жмёт Connect
@@ -41,6 +45,11 @@ public enum SharXVPNSessionMetadataStore {
     public static func save(_ metadata: SharXVPNSessionMetadata) {
         guard let data = try? JSONEncoder().encode(metadata) else { return }
         AppGroupPaths.sharedDefaults.set(data, forKey: defaultsKey)
+        // Home Screen-виджет читает имя подписки/сервера из этого же
+        // стора — попросим iOS обновить его timeline, чтобы при смене
+        // активной подписки плитка на домашнем экране не показывала
+        // устаревший сервер.
+        reloadHomeScreenWidget()
     }
 
     public static func load() -> SharXVPNSessionMetadata? {
@@ -50,6 +59,17 @@ public enum SharXVPNSessionMetadataStore {
 
     public static func clear() {
         AppGroupPaths.sharedDefaults.removeObject(forKey: defaultsKey)
+        reloadHomeScreenWidget()
+    }
+
+    /// Попросить iOS пересобрать timeline Home Screen виджета. Вызывается
+    /// каждый раз, когда меняется состояние VPN или метаданные сессии,
+    /// чтобы плитка на домашнем экране синхронно показывала актуальный
+    /// статус. На не-iOS / без WidgetKit — no-op.
+    static func reloadHomeScreenWidget() {
+        #if os(iOS) && canImport(WidgetKit)
+        WidgetCenter.shared.reloadTimelines(ofKind: "com.sharxapps.connect.SharXVPNHomeWidget")
+        #endif
     }
 }
 
@@ -142,6 +162,11 @@ public enum SharXVPNLiveActivityBroker {
         serverName: String?,
         connectedAt: Date?
     ) {
+        // Home Screen-виджет хочет знать о любом изменении статуса (в том
+        // числе когда LA выключена в настройках), поэтому дёргаем reload
+        // ещё до раннего выхода.
+        SharXVPNSessionMetadataStore.reloadHomeScreenWidget()
+
         guard SharXLiveActivityPreferences.isLiveActivityEnabled else {
             WidgetExtensionLogger.log(
                 "LA skip: disabled in preferences (\(statusKind.rawValue))",
@@ -228,6 +253,10 @@ public enum SharXVPNLiveActivityBroker {
 
     /// Завершить все активности немедленно (в т.ч. с Lock Screen и Dynamic Island).
     public static func endAll() {
+        // Home Screen-виджет тоже должен узнать, что туннель погас —
+        // иначе плитка застрянет в «Connected» до следующего timeline-
+        // refresh'а (~5 минут).
+        SharXVPNSessionMetadataStore.reloadHomeScreenWidget()
         // Один общий `Task` вместо per-activity: так мы не таскаем ссылки
         // на `Activity<...>` между изолятами, что под Swift Concurrency
         // (strict) ломает Sendability.

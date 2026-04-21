@@ -56,7 +56,39 @@ public final class SubscriptionRefreshService {
         context: ModelContext,
         onEvent: @MainActor (SubscriptionRefreshEvent) -> Void = { _ in }
     ) async throws -> SubscriptionRefreshOutcome {
-        guard let url = URL(string: entity.sourceURLString) else {
+        // Inline-подписка: в `sourceURLString` лежит не HTTP-адрес, а сам
+        // share-body (одна или несколько `vless://` / `vmess://` / `trojan://`
+        // / `ss://` / `hy2://` ссылок, возможно в base64). Такие подписки
+        // добавляются при вставке share-link'ов из буфера обмена — сетевого
+        // запроса тут делать не надо, просто парсим тело локально.
+        // Детектор: если `SubscriptionParser.parse(plaintext:)` вытаскивает
+        // хотя бы один узел, а префикс строки не `http://` / `https://`,
+        // считаем подписку inline и возвращаем результат без fetch'а.
+        let rawSource = entity.sourceURLString
+        let lowerSource = rawSource.lowercased()
+        if !lowerSource.hasPrefix("http://"), !lowerSource.hasPrefix("https://"),
+           let inlineNodes = try? SubscriptionParser.parse(plaintext: rawSource),
+           !inlineNodes.isEmpty
+        {
+            entity.nodes = inlineNodes
+            entity.lastFetched = Date()
+            if entity.selectedNodeIndex >= inlineNodes.count {
+                entity.selectedNodeIndex = 0
+            }
+            // Inline-подписка не имеет «видимого» URL для пользователя: в
+            // настройках бессмысленно показывать сырой `vless://…#хвост`
+            // в поле «источник подписки». Ставим флаг hide, если админ
+            // панели ещё не успел этого сделать явно.
+            entity.hideSourceURL = true
+            try context.save()
+            return SubscriptionRefreshOutcome(
+                nodeCount: inlineNodes.count,
+                routingImport: nil,
+                geoUpdate: nil
+            )
+        }
+
+        guard let url = URL(string: rawSource) else {
             throw SubscriptionFetchError.invalidURL
         }
         var extra: [String: String] = [:]

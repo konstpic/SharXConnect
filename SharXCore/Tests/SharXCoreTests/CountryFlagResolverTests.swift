@@ -39,4 +39,28 @@ struct CountryFlagResolverTests {
         // Plain `nodeXXX` — no ISO code or country name anywhere.
         #expect(CountryFlagResolver.resolve(from: "node-12345") == nil)
     }
+
+    @Test("stripLeadingFlag removes an emoji-flag prefix together with a separator")
+    func stripLeadingFlagRemovesPrefix() {
+        // Пробел как разделитель — самый частый случай у Remnawave/3x-ui.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "🇩🇪 Frankfurt 1") == "Frankfurt 1")
+        // Символ `·` (middle dot) — встречается в шаблонах панелей.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "🇷🇺·Москва") == "Москва")
+        // Тире/дефис.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "🇳🇱-Amsterdam") == "Amsterdam")
+        // Плотный флаг без разделителя после.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "🇯🇵Tokyo") == "Tokyo")
+        // Лидирующие пробелы до флага — съедаем вместе с ним.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "   🇫🇷 Paris") == "Paris")
+    }
+
+    @Test("stripLeadingFlag returns the name unchanged when there is no prefix flag")
+    func stripLeadingFlagNoPrefix() {
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "Frankfurt 1") == "Frankfurt 1")
+        // Флаг в середине — это не префикс, не трогаем.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "Prefix 🇯🇵 suffix") == "Prefix 🇯🇵 suffix")
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "") == "")
+        // Одиночный regional-indicator (не пара) — не флаг.
+        #expect(CountryFlagResolver.stripLeadingFlag(from: "🇦-solo") == "🇦-solo")
+    }
 }

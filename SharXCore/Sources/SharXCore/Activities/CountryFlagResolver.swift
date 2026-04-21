@@ -24,6 +24,37 @@ public enum CountryFlagResolver: Sendable {
         return nil
     }
 
+    /// Returns the name with a leading emoji country flag (pair of Regional
+    /// Indicator Symbols, possibly followed by a space / `·` / `-` / `|`
+    /// separator) stripped off. Used by UI that already renders a floating
+    /// flag somewhere — without this, Dynamic Island expanded view ends up
+    /// with two or three flags: one floating in `ExpandedLeading`, one more
+    /// floating in `ExpandedBottom`, and the third one inlined inside the
+    /// server/subscription name that the panel itself formatted as
+    /// `"🇩🇪 Frankfurt 1"`. If no leading flag is present, the original
+    /// string is returned unchanged.
+    public static func stripLeadingFlag(from name: String) -> String {
+        let scanView = name.drop(while: { $0.isWhitespace })
+        guard let first = scanView.first else { return name }
+        let scalars = first.unicodeScalars
+        guard scalars.count == 2 else { return name }
+        let a = scalars[scalars.startIndex]
+        let b = scalars[scalars.index(after: scalars.startIndex)]
+        guard isRegionalIndicator(a), isRegionalIndicator(b) else {
+            return name
+        }
+        var remaining = String(scanView.dropFirst())
+        // Typical separator after a flag emoji: space, `·`, `-`, `|`, `:`, `,`.
+        // We eat at most one separator + trailing spaces so that
+        // "🇩🇪 Frankfurt" → "Frankfurt" and "🇩🇪·Frankfurt" → "Frankfurt"
+        // both come out clean.
+        let separators: Set<Character> = [" ", "\u{00A0}", "·", "•", "|", "-", "—", "–", ":", ","]
+        while let head = remaining.first, head.isWhitespace || separators.contains(head) {
+            remaining.removeFirst()
+        }
+        return remaining.isEmpty ? name : remaining
+    }
+
     // MARK: - Existing emoji flag
 
     /// Walks the string looking for a pair of Regional Indicator Symbols

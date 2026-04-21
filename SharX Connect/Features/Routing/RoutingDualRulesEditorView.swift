@@ -40,8 +40,8 @@ struct RoutingDualRulesEditorView: View {
 
     @State private var sitesText = ""
     @State private var ipText = ""
-    @State private var saveError: String?
     @State private var showGeositePicker = false
+    @State private var banners = StatusBannerCenter.shared
 
     private var offersGeositeCatalog: Bool {
         sitesField == .proxySites || sitesField == .directSites || sitesField == .blockSites
@@ -98,6 +98,7 @@ struct RoutingDualRulesEditorView: View {
             }
         }
         .sharxRoutingFormSurface()
+        .sharxStatusBannerPresenter()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -118,16 +119,6 @@ struct RoutingDualRulesEditorView: View {
         }
         .onAppear {
             load()
-        }
-        .alert("common.error", isPresented: Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { saveError = nil }
-        } message: {
-            if let saveError {
-                Text(saveError)
-            }
         }
     }
 
@@ -166,7 +157,7 @@ struct RoutingDualRulesEditorView: View {
             onSaved()
             dismiss()
         } catch {
-            saveError = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 

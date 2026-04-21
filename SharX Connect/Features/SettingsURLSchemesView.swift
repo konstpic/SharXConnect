@@ -3,33 +3,80 @@ import UIKit
 
 /// Справочный экран «Поддерживаемые URL-схемы».
 ///
-/// Показывает список схем, на которые зарегистрирован SharX Connect в
-/// `CFBundleURLSchemes`, и типовые шаблоны deep-link'ов: `add?url=…&name=…`
-/// для подписки и `routing/add/<base64>` для маршрутизации. Информация
-/// полностью статическая — экран нужен, чтобы пользователь знал, какие
-/// QR-коды/ссылки приложение точно откроет, и мог быстро скопировать
-/// готовый шаблон для раздачи подписки из админки сервера.
+/// Документирует публичную схему `sharx://`, сгруппированную по смыслу:
+/// запуск/остановка/переключение туннеля, добавление конфигурации, импорт
+/// профиля маршрутизации. Для каждой операции показывает конкретный шаблон
+/// URL (моноширинным) и кнопку «Скопировать».
+///
+/// Aliases `happ://` / `incy://` в парсере всё ещё принимаются (чтобы не
+/// ломать QR-коды из сообществ), но на экране не показываются — мы
+/// продвигаем только свою схему.
 struct SettingsURLSchemesView: View {
     @State private var copiedMessageKey: String?
 
-    /// Один и тот же источник правды, что и в `DeepLinkParser.supportedSchemes`.
-    /// Если когда-то добавится новая схема — добавим её в парсер, а этот
-    /// экран подхватит изменение без правок.
-    private var schemes: [String] { DeepLinkParser.supportedSchemes }
+    private var scheme: String { DeepLinkParser.publicScheme }
 
-    private var shapeStyles: [DeepLinkShape] {
+    private var sections: [DeepLinkSection] {
         [
-            .init(
-                id: "add",
-                titleKey: "settings.url_schemes.shape.add.title",
-                subtitleKey: "settings.url_schemes.shape.add.subtitle",
-                templateSuffix: "://add?url=<subscription_url>&name=<name>"
+            DeepLinkSection(
+                id: "connect",
+                titleKey: "settings.url_schemes.group.connect",
+                commands: [
+                    .init(
+                        id: "connect",
+                        templateSuffix: "://connect",
+                        subtitleKey: "settings.url_schemes.cmd.connect.subtitle"
+                    )
+                ]
             ),
-            .init(
+            DeepLinkSection(
+                id: "disconnect",
+                titleKey: "settings.url_schemes.group.disconnect",
+                commands: [
+                    .init(
+                        id: "disconnect",
+                        templateSuffix: "://disconnect",
+                        subtitleKey: "settings.url_schemes.cmd.disconnect.subtitle"
+                    )
+                ]
+            ),
+            DeepLinkSection(
+                id: "toggle",
+                titleKey: "settings.url_schemes.group.toggle",
+                commands: [
+                    .init(
+                        id: "toggle",
+                        templateSuffix: "://toggle",
+                        subtitleKey: "settings.url_schemes.cmd.toggle.subtitle"
+                    )
+                ]
+            ),
+            DeepLinkSection(
+                id: "add",
+                titleKey: "settings.url_schemes.group.add",
+                commands: [
+                    .init(
+                        id: "add",
+                        templateSuffix: "://add?url={url}&name={name}",
+                        subtitleKey: "settings.url_schemes.cmd.add.subtitle"
+                    )
+                ]
+            ),
+            DeepLinkSection(
                 id: "routing",
-                titleKey: "settings.url_schemes.shape.routing.title",
-                subtitleKey: "settings.url_schemes.shape.routing.subtitle",
-                templateSuffix: "://routing/add/<base64_json>"
+                titleKey: "settings.url_schemes.group.routing",
+                commands: [
+                    .init(
+                        id: "routing-add",
+                        templateSuffix: "://routing/add/{base64}",
+                        subtitleKey: "settings.url_schemes.cmd.routing_add.subtitle"
+                    ),
+                    .init(
+                        id: "routing-onadd",
+                        templateSuffix: "://routing/onadd/{base64}",
+                        subtitleKey: "settings.url_schemes.cmd.routing_onadd.subtitle"
+                    ),
+                ]
             ),
         ]
     }
@@ -37,33 +84,24 @@ struct SettingsURLSchemesView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: SharXTheme.Spacing.lg) {
-                SharXSettingsCard(title: String(localized: "settings.url_schemes.section.about")) {
-                    Text("settings.url_schemes.about_body")
+                ForEach(sections) { section in
+                    SharXSettingsCard(title: String(localized: section.titleKey)) {
+                        VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm) {
+                            ForEach(Array(section.commands.enumerated()), id: \.element.id) { idx, command in
+                                commandRow(command)
+                                if idx < section.commands.count - 1 {
+                                    Divider().opacity(0.35)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                SharXSettingsCard(title: String(localized: "settings.url_schemes.group.note")) {
+                    Text("settings.url_schemes.note_body")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                }
-
-                SharXSettingsCard(title: String(localized: "settings.url_schemes.section.schemes")) {
-                    VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm) {
-                        ForEach(Array(schemes.enumerated()), id: \.element) { index, scheme in
-                            schemeRow(scheme: scheme)
-                            if index < schemes.count - 1 {
-                                Divider().opacity(0.35)
-                            }
-                        }
-                    }
-                }
-
-                SharXSettingsCard(title: String(localized: "settings.url_schemes.section.shapes")) {
-                    VStack(alignment: .leading, spacing: SharXTheme.Spacing.md) {
-                        ForEach(shapeStyles) { shape in
-                            shapeRow(shape)
-                            if shape.id != shapeStyles.last?.id {
-                                Divider().opacity(0.35)
-                            }
-                        }
-                    }
                 }
             }
             .padding(.horizontal, SharXTheme.Spacing.screenHorizontal)
@@ -89,25 +127,23 @@ struct SettingsURLSchemesView: View {
     }
 
     @ViewBuilder
-    private func schemeRow(scheme: String) -> some View {
-        HStack(alignment: .center, spacing: SharXTheme.Spacing.md) {
-            Image(systemName: "link")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.tint)
-                .frame(width: 22)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("\(scheme)://")
-                    .font(.body.monospaced().weight(.semibold))
+    private func commandRow(_ command: DeepLinkCommand) -> some View {
+        HStack(alignment: .top, spacing: SharXTheme.Spacing.md) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("\(scheme)\(command.templateSuffix)")
+                    .font(.footnote.monospaced().weight(.semibold))
                     .foregroundStyle(.primary)
-                Text(schemeSubtitle(for: scheme))
-                    .font(.caption)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(String(localized: command.subtitleKey))
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: SharXTheme.Spacing.sm)
             Button {
-                UIPasteboard.general.string = "\(scheme)://"
-                flashCopied(key: "settings.url_schemes.toast.copied")
+                UIPasteboard.general.string = "\(scheme)\(command.templateSuffix)"
+                flashCopied(key: "settings.url_schemes.toast.copied_template")
             } label: {
                 Image(systemName: "doc.on.doc")
                     .font(.subheadline.weight(.semibold))
@@ -115,49 +151,9 @@ struct SettingsURLSchemesView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("settings.url_schemes.copy_scheme_a11y"))
+            .accessibilityLabel(Text("settings.url_schemes.copy_template"))
         }
         .contentShape(Rectangle())
-    }
-
-    @ViewBuilder
-    private func shapeRow(_ shape: DeepLinkShape) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(String(localized: shape.titleKey))
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.primary)
-            Text(String(localized: shape.subtitleKey))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("sharx\(shape.templateSuffix)")
-                .font(.footnote.monospaced())
-                .foregroundStyle(.primary)
-                .padding(.vertical, 6)
-                .padding(.horizontal, 10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                .textSelection(.enabled)
-            Button {
-                UIPasteboard.general.string = "sharx\(shape.templateSuffix)"
-                flashCopied(key: "settings.url_schemes.toast.copied_template")
-            } label: {
-                Label("settings.url_schemes.copy_template", systemImage: "doc.on.doc")
-                    .font(.caption.weight(.semibold))
-            }
-            .buttonStyle(.borderless)
-        }
-    }
-
-    private func schemeSubtitle(for scheme: String) -> String {
-        switch scheme {
-        case "sharx":
-            return String(localized: "settings.url_schemes.subtitle.native")
-        case "happ", "incy":
-            return String(localized: "settings.url_schemes.subtitle.community")
-        default:
-            return ""
-        }
     }
 
     private func flashCopied(key: String) {
@@ -169,11 +165,16 @@ struct SettingsURLSchemesView: View {
     }
 }
 
-private struct DeepLinkShape: Identifiable {
+private struct DeepLinkSection: Identifiable {
     let id: String
     let titleKey: String.LocalizationValue
-    let subtitleKey: String.LocalizationValue
-    /// Часть URL без префикса схемы, чтобы шаблон рендерился как
-    /// `sharx://…` (наглядное «как его вставить»).
+    let commands: [DeepLinkCommand]
+}
+
+private struct DeepLinkCommand: Identifiable {
+    let id: String
+    /// Часть URL после схемы. Рендерится как `sharx://…`, чтобы шаблон
+    /// выглядел готовым к копированию в автоматизацию / Shortcuts.
     let templateSuffix: String
+    let subtitleKey: String.LocalizationValue
 }

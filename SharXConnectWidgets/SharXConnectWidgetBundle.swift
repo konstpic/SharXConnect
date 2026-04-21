@@ -7,6 +7,7 @@ struct SharXConnectWidgetBundle: WidgetBundle {
         SharXVPNLiveActivity()
         if #available(iOS 18.0, *) {
             VPNControlWidget()
+            SharXVPNHomeWidget()
         }
     }
 }

@@ -10,11 +10,10 @@ struct RoutingGeoEditorView: View {
     @State private var geoipURL = ""
     @State private var geositeURL = ""
     @State private var lastUpdated = ""
-    @State private var saveError: String?
-    @State private var downloadError: String?
     @State private var isDownloading = false
     @State private var geoipInfo = ""
     @State private var geositeInfo = ""
+    @State private var banners = StatusBannerCenter.shared
 
     var body: some View {
         Form {
@@ -85,31 +84,12 @@ struct RoutingGeoEditorView: View {
             }
         }
         .sharxRoutingFormSurface()
+        .sharxStatusBannerPresenter()
         .navigationTitle("routing.geo.nav")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             load()
             refreshFileInfo()
-        }
-        .alert("routing.geo.error_save", isPresented: Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { saveError = nil }
-        } message: {
-            if let saveError {
-                Text(saveError)
-            }
-        }
-        .alert("routing.geo.error_download", isPresented: Binding(
-            get: { downloadError != nil },
-            set: { if !$0 { downloadError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { downloadError = nil }
-        } message: {
-            if let downloadError {
-                Text(downloadError)
-            }
         }
     }
 
@@ -154,14 +134,15 @@ struct RoutingGeoEditorView: View {
             onSaved()
             dismiss()
         } catch {
-            saveError = error.localizedDescription
+            banners.showError(
+                "\(String(localized: "routing.geo.error_save")): \(error.localizedDescription)"
+            )
         }
     }
 
     private func downloadBoth() async {
         await MainActor.run {
             isDownloading = true
-            downloadError = nil
         }
         defer {
             Task { @MainActor in
@@ -175,7 +156,11 @@ struct RoutingGeoEditorView: View {
         // Manual download ⇒ always re-fetch even if URLs/lastUpdated haven't changed.
         let update = await GeoDataDownloader.update(for: profile, force: true)
         if let first = update.errors.first {
-            await MainActor.run { downloadError = first }
+            await MainActor.run {
+                banners.showError(
+                    "\(String(localized: "routing.geo.error_download")): \(first)"
+                )
+            }
         }
     }
 }

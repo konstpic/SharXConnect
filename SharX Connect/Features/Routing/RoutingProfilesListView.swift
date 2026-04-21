@@ -14,7 +14,7 @@ private struct RoutingProfilesListCardRowBackground: View {
 struct RoutingProfilesListView: View {
     @State private var document = RoutingProfilesDocument()
     @State private var routingEnabled = true
-    @State private var errorMessage: String?
+    @State private var banners = StatusBannerCenter.shared
     @State private var confirmRemoveAll = false
     @State private var showNewProfileNamePrompt = false
     @State private var newProfileNameDraft = ""
@@ -123,6 +123,7 @@ struct RoutingProfilesListView: View {
         }
         .listStyle(.plain)
         .sharxRoutingFormSurface()
+        .sharxStatusBannerPresenter()
         .navigationTitle("routing.nav_title")
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog(
@@ -139,16 +140,6 @@ struct RoutingProfilesListView: View {
         }
         .onAppear {
             reload()
-        }
-        .alert("common.error", isPresented: Binding(
-            get: { errorMessage != nil },
-            set: { if !$0 { errorMessage = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { errorMessage = nil }
-        } message: {
-            if let errorMessage {
-                Text(errorMessage)
-            }
         }
         .alert("routing.new_profile_title", isPresented: $showNewProfileNamePrompt) {
             TextField("subscription_detail.field_name", text: $newProfileNameDraft)
@@ -347,7 +338,7 @@ struct RoutingProfilesListView: View {
             profileNameDrafts = [:]
             reload()
         } catch {
-            errorMessage = error.localizedDescription
+            banners.showError(error.localizedDescription)
             reload()
         }
     }
@@ -357,7 +348,7 @@ struct RoutingProfilesListView: View {
             try RoutingProfileStore.setRoutingEnabled(enabled)
             reload()
         } catch {
-            errorMessage = error.localizedDescription
+            banners.showError(error.localizedDescription)
             reload()
             routingEnabled = document.routingEnabled
         }
@@ -368,7 +359,7 @@ struct RoutingProfilesListView: View {
             try RoutingProfileStore.setActiveProfile(id: id)
             reload()
         } catch {
-            errorMessage = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 
@@ -380,7 +371,7 @@ struct RoutingProfilesListView: View {
             _ = try RoutingProfileStore.appendNewProfile(RoutingProfile.newTemplate(name: nameToStore))
             reload()
         } catch {
-            errorMessage = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 
@@ -394,7 +385,7 @@ struct RoutingProfilesListView: View {
             try RoutingProfileStore.remove()
             reload()
         } catch {
-            errorMessage = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 }

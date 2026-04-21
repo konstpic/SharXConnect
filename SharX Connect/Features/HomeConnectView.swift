@@ -776,6 +776,18 @@ struct HomeConnectView: View {
             banners.showError(String(localized: "error.clipboard_bad_url"))
             return
         }
+        // Inline share-links: пользователь мог скопировать одну или несколько
+        // ссылок вида `vless://` / `vmess://` / `trojan://` / `ss://` / `hy2://`
+        // (часто — напрямую с панели или из чата). `SubscriptionParser` уже
+        // умеет это всё разбирать (включая base64-пакованные списки и
+        // free-text с вкраплениями share-links), так что мы просто спрашиваем
+        // у него: распарсилось ли хоть что-то. Если да — создаём inline-
+        // подписку, сам refresh-сервис разберёт её локально без сетевых
+        // запросов.
+        if let inlineNodes = try? SubscriptionParser.parse(plaintext: raw), !inlineNodes.isEmpty {
+            autoAddInlineSubscription(body: raw, firstNodeName: inlineNodes.first?.name)
+            return
+        }
         let parsed =
             URL(string: raw)
             ?? URL(string: "https://\(raw)")
@@ -786,6 +798,44 @@ struct HomeConnectView: View {
             return
         }
         autoAddSubscription(url: url)
+    }
+
+    /// Создаёт `SubscriptionEntity`, где в `sourceURLString` лежит не HTTP-URL,
+    /// а сами share-link'и. `SubscriptionRefreshService.refresh` детектит такой
+    /// случай по префиксу и парсит тело локально, без сетевого запроса.
+    /// Имя по умолчанию — имя первой распарсенной ноды (там обычно есть
+    /// человекочитаемая метка со страной), иначе fallback на `subscription.default_name`.
+    private func autoAddInlineSubscription(body: String, firstNodeName: String?) {
+        let trimmedName = firstNodeName?.trimmingCharacters(in: .whitespaces) ?? ""
+        let displayName = trimmedName.isEmpty
+            ? String(localized: "subscription.default_name")
+            : trimmedName
+        let entity = SubscriptionEntity(
+            name: displayName,
+            sourceURLString: body
+        )
+        // Inline-подписку нет смысла показывать в настройках с сырым
+        // `vless://…` в поле «URL источника». Скрываем, пользователь
+        // при желании откроет сам файл модели — а из UI карточку редактирует
+        // как обычно (имя, выбор сервера и т.п.).
+        entity.hideSourceURL = true
+        modelContext.insert(entity)
+        if activeVPNSubscriptionId.isEmpty {
+            activeVPNSubscriptionId = entity.id.uuidString
+        }
+        let entityID = entity.id
+        let subName = entity.effectiveDisplayName
+        Task { @MainActor in
+            await performSubscriptionRefresh(entity, subscriptionName: subName, announceStart: true)
+            if entity.lastFetched == nil {
+                if let stale = subscriptions.first(where: { $0.id == entityID }) {
+                    modelContext.delete(stale)
+                }
+                if activeVPNSubscriptionId == entityID.uuidString {
+                    activeVPNSubscriptionId = subscriptions.first(where: { $0.id != entityID })?.id.uuidString ?? ""
+                }
+            }
+        }
     }
 
     /// Creates a subscription entity directly (no form) and triggers a refresh.
@@ -969,6 +1019,20 @@ private struct SubscriptionCard: View {
                             // схеме нужна чуть меньшая плотность, чем в тёмной,
                             // иначе выделение «давит» на остальной контент.
                             let highlightFill = accent.opacity(colorScheme == .dark ? 0.18 : 0.12)
+                            // Последний ряд обязан повторить нижнее скругление самой
+                            // карточки (`sharxCardBackground(cornerRadius: .md)` ниже),
+                            // иначе заливка выделения и левая акцент-полоска лезут
+                            // прямыми углами за рамку карточки. Шапка подписки сидит
+                            // над списком без скругления — поэтому первый ряд
+                            // остаётся с прямыми углами сверху.
+                            let isLast = index == entity.nodes.count - 1
+                            let rowShape = UnevenRoundedRectangle(
+                                topLeadingRadius: 0,
+                                bottomLeadingRadius: isLast ? SharXTheme.Radius.md : 0,
+                                bottomTrailingRadius: isLast ? SharXTheme.Radius.md : 0,
+                                topTrailingRadius: 0,
+                                style: .continuous
+                            )
                             Button {
                                 onSelectNode(index)
                             } label: {
@@ -1000,6 +1064,7 @@ private struct SubscriptionCard: View {
                                             .accessibilityHidden(true)
                                     }
                                 }
+                                .clipShape(rowShape)
                                 .animation(.easeInOut(duration: 0.18), value: isSelected)
                             }
                             .buttonStyle(.plain)

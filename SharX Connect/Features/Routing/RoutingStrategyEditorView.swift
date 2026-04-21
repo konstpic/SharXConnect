@@ -18,8 +18,8 @@ struct RoutingStrategyEditorView: View {
     @State private var domainStrategyCustom = ""
     @State private var fakeDNS = false
     @State private var useChunkFiles = true
-    @State private var saveError: String?
     @State private var validationBanner: String?
+    @State private var banners = StatusBannerCenter.shared
     /// Чтобы жест перетаскивания порядка правил не уходил в прокрутку `ScrollView`.
     @State private var lockRouteOrderScroll = false
 
@@ -147,6 +147,7 @@ struct RoutingStrategyEditorView: View {
         }
         .scrollDisabled(lockRouteOrderScroll)
         .sharxRoutingScrollSurface()
+        .sharxStatusBannerPresenter()
         .navigationTitle("routing.strategy.nav")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -154,16 +155,6 @@ struct RoutingStrategyEditorView: View {
         }
         .onDisappear {
             lockRouteOrderScroll = false
-        }
-        .alert("common.error", isPresented: Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
-        )) {
-            Button("common.ok", role: .cancel) { saveError = nil }
-        } message: {
-            if let saveError {
-                Text(saveError)
-            }
         }
     }
 
@@ -252,7 +243,7 @@ struct RoutingStrategyEditorView: View {
             onSaved()
             dismiss()
         } catch {
-            saveError = error.localizedDescription
+            banners.showError(error.localizedDescription)
         }
     }
 }

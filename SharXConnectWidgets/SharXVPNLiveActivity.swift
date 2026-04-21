@@ -127,17 +127,29 @@ private struct LockScreenView: View {
 
             Spacer(minLength: 8)
 
+            // Правая колонка — «статус сверху, таймер снизу», но
+            // `fixedSize(horizontal: false, vertical: true)` критичен:
+            // без него VStack разрешал себе растягиваться по всей
+            // высоте Lock Screen-баннера, из-за чего «Подключено» уезжало
+            // в правый верхний угол, а таймер прилипал к нижней границе.
+            // С fixedSize блок принимает свой intrinsic вертикальный
+            // размер, а внешний `HStack(alignment: .center, …)` аккуратно
+            // центрирует его по вертикали вместе с левой иконкой статуса
+            // и колонкой subscription/server.
             VStack(alignment: .trailing, spacing: 3) {
                 Text(statusLabel(for: state.statusKind))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(statusTint(for: state.statusKind))
+                    .lineLimit(1)
                 if state.statusKind == .connected, let start = state.connectedAt {
                     Text(timerInterval: start ... .distantFuture, countsDown: false, showsHours: true)
                         .monospacedDigit()
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(.white)
+                        .lineLimit(1)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -161,7 +173,12 @@ private struct ExpandedLeading: View {
                     .foregroundStyle(statusTint(for: state.statusKind))
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(state.subscriptionName)
+                // Панели часто именуют подписку как `"🇷🇺 Premium"`, с
+                // префиксным флагом. У нас этот флаг уже отрисован слева
+                // отдельным `Text(flag)` выше, поэтому в текстовой части
+                // убираем дубликат — иначе в DI expanded один и тот же
+                // флаг виден в двух местах подряд.
+                Text(CountryFlagResolver.stripLeadingFlag(from: state.subscriptionName))
                     .font(.caption.weight(.semibold))
                     .lineLimit(1)
                 Text(statusLabel(for: state.statusKind))
@@ -210,16 +227,19 @@ private struct ExpandedBottom: View {
     let state: SharXVPNActivityAttributes.ContentState
 
     var body: some View {
+        // Плавающий `Text(flag)` здесь НЕ рисуем: он уже есть в
+        // `ExpandedLeading`, и при этом `serverName` с панели сам по
+        // себе обычно начинается с префикса-флага (`"🇩🇪 Frankfurt 1"`).
+        // Если оставить floating-flag + serverName «как есть», в одной
+        // нижней строке оказывалось две копии флага подряд — а вместе
+        // с leading-флагом пользователь видел «тройной флаг». Поэтому
+        // ограничиваемся маленькой serverdrive-иконкой и очищенным
+        // от префикс-флага именем.
         HStack(spacing: 6) {
-            if let flag = state.countryFlag {
-                Text(flag)
-                    .font(.caption)
-            } else {
-                Image(systemName: "externaldrive.connected.to.line.below")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-            Text(state.serverName)
+            Image(systemName: "externaldrive.connected.to.line.below")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            Text(CountryFlagResolver.stripLeadingFlag(from: state.serverName))
                 .font(.caption)
                 .foregroundStyle(.primary)
                 .lineLimit(1)

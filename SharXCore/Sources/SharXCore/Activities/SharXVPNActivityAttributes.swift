@@ -94,3 +94,47 @@ public enum SharXVPNActivityLocalization {
     }
 }
 #endif
+
+// MARK: - Home Screen widget localization
+
+/// Строки, которые рендерит Home Screen виджет (iOS 18+). Виджет-extension
+/// — не SPM-пакет, и в нём `bundle: .module` недоступен; поэтому лукап
+/// идёт через SharXCore (SPM), где `Bundle.module` уже указывает на
+/// ресурсный bundle со всеми `Localizable.xcstrings`. Для Dynamic Island /
+/// Lock Screen используется родственный `SharXVPNActivityLocalization`.
+public enum SharXVPNWidgetLocalization {
+    /// «Отключено» — состояние, которого нет у Live Activity (LA просто
+    /// завершается, когда туннель падает), но которое имеет смысл для
+    /// Home Screen виджета: пользователь видит карточку даже когда VPN off.
+    public static var statusOff: String {
+        NSLocalizedString("widget.home.status.off", bundle: .module, comment: "")
+    }
+
+    public static var buttonConnect: String {
+        NSLocalizedString("widget.home.button.connect", bundle: .module, comment: "")
+    }
+
+    public static var buttonDisconnect: String {
+        NSLocalizedString("widget.home.button.disconnect", bundle: .module, comment: "")
+    }
+
+    public static var sessionLabel: String {
+        NSLocalizedString("widget.home.session_label", bundle: .module, comment: "")
+    }
+
+    public static var sessionIdle: String {
+        NSLocalizedString("widget.home.session_idle", bundle: .module, comment: "")
+    }
+
+    public static var brand: String {
+        NSLocalizedString("widget.home.brand", bundle: .module, comment: "")
+    }
+
+    public static var displayName: String {
+        NSLocalizedString("widget.home.display_name", bundle: .module, comment: "")
+    }
+
+    public static var displayDescription: String {
+        NSLocalizedString("widget.home.display_description", bundle: .module, comment: "")
+    }
+}
