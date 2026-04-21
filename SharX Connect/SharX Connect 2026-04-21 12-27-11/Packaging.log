@@ -1,0 +1,1326 @@
+2026-04-21 09:26:55 +0000  Initial pipeline context: <IDEDistributionProcessingPipelineContext: 0x729edad00; archive(resolved)="<IDEArchive: 0x74eec0690>", distributionTask(resolved)="2", distributionDestination(resolved)="1", distributionMethod(resolved)="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team(resolved)="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	Chain (16, self inclusive):
+	<IDEDistributionProcessingPipelineContext: 0x729edad00; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionProcessingPipelineContext: 0x729edaa00; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7453cbc00; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7453f5b80; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7453f5680; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7498bed00; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7498be800; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x7498bef80; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x746104000; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="<IDEProvisioningDisambiguatableBasicTeam: 0x739d5c680; teamID='Q3M9UTRJTA', teamName='Konstantin Pichugin', teamType='Individual', username='konstantinpicugin@gmail.com', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0x746104280; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="(null)">
+	<IDEDistributionContext: 0x746106800; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="(null)">
+	<IDEDistributionContext: 0x749489900; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="(null)">
+	<IDEDistributionContext: 0x745ddd900; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="<IDEDistributionMethodiOSAdHoc: 0x729d5e600>", team="(null)">
+	<IDEDistributionContext: 0x7453ed900; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0x749835b80; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0x749835900; archive = "<IDEArchive: 0x74eec0690>", distributionMethod="(null)", team="(null)">
+</IDEDistributionProcessingPipelineContext: 0x729edad00>
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionCreateDestRootStep
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionCopyItemStep
+2026-04-21 09:26:55 +0000  Running /usr/bin/ditto '-V' '/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app' '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app'
+2026-04-21 09:26:55 +0000  >>> Copying /Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app 
+2026-04-21 09:26:55 +0000  copying file ./_CodeSignature/CodeResources ... 
+2026-04-21 09:26:55 +0000  11225 bytes for ./_CodeSignature/CodeResources
+2026-04-21 09:26:55 +0000  copying file ./SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  700 bytes for ./SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  834 bytes for ./SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:26:55 +0000  684 bytes for ./SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:26:55 +0000  copying file ./en.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  30418 bytes for ./en.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./Metadata.appintents/version.json ... 
+2026-04-21 09:26:55 +0000  52 bytes for ./Metadata.appintents/version.json
+2026-04-21 09:26:55 +0000  copying file ./Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:26:55 +0000  2028 bytes for ./Metadata.appintents/extract.actionsdata
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources ... 
+2026-04-21 09:26:55 +0000  3624 bytes for ./PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  700 bytes for ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  834 bytes for ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:26:55 +0000  684 bytes for ./PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json ... 
+2026-04-21 09:26:55 +0000  52 bytes for ./PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:26:55 +0000  2028 bytes for ./PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision ... 
+2026-04-21 09:26:55 +0000  13599 bytes for ./PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets ... 
+2026-04-21 09:26:55 +0000  695184 bytes for ./PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXConnectWidgets.appex/Info.plist ... 
+2026-04-21 09:26:55 +0000  1048 bytes for ./PlugIns/SharXConnectWidgets.appex/Info.plist
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources ... 
+2026-04-21 09:26:55 +0000  3624 bytes for ./PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  700 bytes for ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  834 bytes for ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:26:55 +0000  684 bytes for ./PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json ... 
+2026-04-21 09:26:55 +0000  52 bytes for ./PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:26:55 +0000  2028 bytes for ./PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel ... 
+2026-04-21 09:26:55 +0000  30162000 bytes for ./PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel
+2026-04-21 09:26:55 +0000  copying file ./PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision ... 
+13374 bytes for ./PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision
+copying file ./PlugIns/SharXPacketTunnel.appex/Info.plist ... 
+2026-04-21 09:26:55 +0000  1021 bytes for ./PlugIns/SharXPacketTunnel.appex/Info.plist
+2026-04-21 09:26:55 +0000  copying file ./AppIcon60x60@2x.png ... 
+2026-04-21 09:26:55 +0000  18096 bytes for ./AppIcon60x60@2x.png
+2026-04-21 09:26:55 +0000  copying file ./Assets.car ... 
+2026-04-21 09:26:55 +0000  3478552 bytes for ./Assets.car
+2026-04-21 09:26:55 +0000  copying file ./AppIcon76x76@2x~ipad.png ... 
+2026-04-21 09:26:55 +0000  26105 bytes for ./AppIcon76x76@2x~ipad.png
+2026-04-21 09:26:55 +0000  copying file ./ru.lproj/Localizable.strings ... 
+2026-04-21 09:26:55 +0000  39729 bytes for ./ru.lproj/Localizable.strings
+2026-04-21 09:26:55 +0000  copying file ./SharXConnect ... 
+2026-04-21 09:26:55 +0000  1850096 bytes for ./SharXConnect
+2026-04-21 09:26:55 +0000  copying file ./embedded.mobileprovision ... 
+2026-04-21 09:26:55 +0000  13406 bytes for ./embedded.mobileprovision
+2026-04-21 09:26:55 +0000  copying file ./Info.plist ... 
+2026-04-21 09:26:55 +0000  2091 bytes for ./Info.plist
+2026-04-21 09:26:55 +0000  copying file ./PkgInfo ... 
+2026-04-21 09:26:55 +0000  8 bytes for ./PkgInfo
+2026-04-21 09:26:55 +0000  /usr/bin/ditto exited with 0
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionEmbedProfileStep
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionInfoPlistStep
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionAppThinningPlistStep
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionAppThinningPlistStep because it said so
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionSymbolsStep
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionSymbolsStep because it said so
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionAppThinningStep
+2026-04-21 09:26:55 +0000  Skipping step: IDEDistributionAppThinningStep because it said so
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionArchThinningStep
+2026-04-21 09:26:55 +0000  Archs to thin for item /Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex are []
+2026-04-21 09:26:55 +0000  Archs to thin for item /Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex are []
+2026-04-21 09:26:55 +0000  Archs to thin for item /Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app are []
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionODRStep
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionStripXattrsStep
+2026-04-21 09:26:55 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-21 09:26:55 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-21 09:26:55 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-21 09:26:55 +0000  Processing step: IDEDistributionCodesignStep
+2026-04-21 09:26:55 +0000  Entitlements for <IDEDistributionItem: 0x73224a940; bundleID='com.sharxapps.connect.SharXConnectWidgets', path='<DVTFilePath:0x74eec2140:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7281b3ba0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbc840; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXConnectWidgets";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXConnectWidgets', executablePath='<DVTFilePath:0x74eec2df0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXConnectWidgets";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:55 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-21 09:26:55 +0000  Entitlements for <IDEDistributionItem: 0x73224a940; bundleID='com.sharxapps.connect.SharXConnectWidgets', path='<DVTFilePath:0x74eec2140:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7281b3ba0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbf000; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXConnectWidgets";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXConnectWidgets', executablePath='<DVTFilePath:0x74eec2df0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXConnectWidgets";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:55 +0000  Writing entitlements for <IDEDistributionItem: 0x73224a940; bundleID='com.sharxapps.connect.SharXConnectWidgets', path='<DVTFilePath:0x74eec2140:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7281b3ba0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbf000; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXConnectWidgets";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXConnectWidgets', executablePath='<DVTFilePath:0x74eec2df0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets'>', hardenedRuntime='0'>'> to: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~mxYHVU
+2026-04-21 09:26:56 +0000  invoking codesign: <NSConcreteTask: 0x745c72e90; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    "-",
+    "--signature-size",
+    16000,
+    "--entitlements",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~mxYHVU",
+    "--requirements",
+    "=designated => anchor apple generic and identifier \"com.sharxapps.connect.SharXConnectWidgets\" and certificate leaf[subject.CN] = \"Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)\" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--omit-adhoc-flag",
+    "--team-identifier",
+    Q3M9UTRJTA,
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex"
+)'>
+2026-04-21 09:26:56 +0000  codesign output: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex: replacing existing signature
+/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex: signed bundle with Mach-O thin (arm64) [com.sharxapps.connect.SharXConnectWidgets]
+2026-04-21 09:26:56 +0000  Remote code signing '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex' with signature slices '[<DVTCodeSignatureSlice: 0x72d5ea430; architecture='arm64', cmsDigest='<DVTCodeSignatureHash: 0x74f09fe40; digestAlgorithmDescription='sha256', cdHashHexEncoded='6ea248e4da43a0e7e7bd086035e61ad2d2d4d192471c0722956b70a134555e24'>', codeSignatureHashes='{(
+    <DVTCodeSignatureHash: 0x74f09c540; digestAlgorithmDescription='sha256', cdHashHexEncoded='6ea248e4da43a0e7e7bd086035e61ad2d2d4d192471c0722956b70a134555e24'>
+)}', cmsHexEncoded=''>]' and configuration 'RemoteSigningToolConfiguration(path: <DVTFilePath:0x74eed7100:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex'>, signingCertificate: <DVTSigningCertificate: 0x726cbe580; name='Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)', hash='74A6A6AC87E985A945B40B85E84F36847B5B30AA', serialNumber='414A2B5A1571925B690C952E8AA0A3BE', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-04-20 14:30:46 +0000''>, session: <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>, team: <DVTPortalTeam: 0x73dec9900; name='Konstantin Pichugin', teamID='Q3M9UTRJTA', type='Individual', memberships='(
+    "<DVTPortalMembership: 0x72c94a430; programs='{(\n    <DVTPortalProgram: 0x734a59400; <DVTPortalProgram: 0x734a59400; identifier='Xcode.Portal.Program.iOS'>>\n)}'>",
+    "<DVTPortalMembership: 0x72c9491d0; programs='{(\n    <DVTPortalProgram: 0x7347c0dc0; <DVTPortalProgram: 0x7347c0dc0; identifier='Xcode.Portal.Program.Mac'>>\n)}'>"
+)'>, codeResourcesDictionary: [AnyHashable("files2"): {
+    "Metadata.appintents/extract.actionsdata" =     {
+        hash2 = {length = 32, bytes = 0x8961d0a7 228f7a3e 1e7e1206 58c31753 ... 1ea4e8b2 3fea0c2c };
+    };
+    "Metadata.appintents/version.json" =     {
+        hash2 = {length = 32, bytes = 0x8b270d0c be993120 6f22b5ab 24021d9b ... 40170221 055d8e7d };
+    };
+    "SharXCore_SharXCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x42020748 4a4ddbb2 022906b6 f93f439a ... 5f253ce3 f63fcfe6 };
+    };
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0xddf4e685 cf2c3251 cf16841f 07c8ab3c ... ff3a8d15 38dabd23 };
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x20e33092 e44694e6 2c46d033 25bcc332 ... 53a1e47c 99754fe3 };
+        optional = 1;
+    };
+    "embedded.mobileprovision" =     {
+        hash2 = {length = 32, bytes = 0x2fc40c3e 857940c1 47dcfcb7 0b8751ae ... 03334991 42874d0b };
+    };
+}, AnyHashable("rules2"): {
+    ".*\\.dSYM($|/)" =     {
+        weight = 11;
+    };
+    "^(.*/)?\\.DS_Store$" =     {
+        omit = 1;
+        weight = 2000;
+    };
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^Info\\.plist$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^PkgInfo$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^embedded\\.provisionprofile$" =     {
+        weight = 20;
+    };
+    "^version\\.plist$" =     {
+        weight = 20;
+    };
+}, AnyHashable("files"): {
+    "Info.plist" = {length = 20, bytes = 0xa75d5b28c99d2107c298d00c3c493411c9b8b477};
+    "Metadata.appintents/extract.actionsdata" = {length = 20, bytes = 0x4685c078f39fbdc6e81773dac5c940830864ac33};
+    "Metadata.appintents/version.json" = {length = 20, bytes = 0x161a10af0af8471608855ad4851fc3584e4040c8};
+    "SharXCore_SharXCore.bundle/Info.plist" = {length = 20, bytes = 0x63b51d90132b340295da48e112ede3d51a390f7f};
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x5a21601db7afeb42b432edc6e517684da4031116};
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x530410d3d4cb16525f333451accff6717d423f68};
+        optional = 1;
+    };
+    "embedded.mobileprovision" = {length = 20, bytes = 0x3e11ddd4d90654319b41b4f5d1690058e4fadc3b};
+}, AnyHashable("rules"): {
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^version.plist$" = 1;
+}], enableSignatureValidation: true, logAspect: <DVTLogAspect:0x72fa71920:IDEDistributionPipeline:level=verbose(3):effective-level=verbose(3)>)'
+2026-04-21 09:26:56 +0000  Sending request 1993E183-5075-432E-8977-D7DD652B8026 to <https://developerservices2.apple.com/services/v1/certificates> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 113;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = u8pbi63j2h630376hq4ca84d3f7ut46qrss9h842t9ek4qpn2kh;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-HTTP-Method-Override" = GET;
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=Q3M9UTRJTA&filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"}
+2026-04-21 09:26:56 +0000  Received response for 1993E183-5075-432E-8977-D7DD652B8026 @ <https://developerservices2.apple.com/services/v1/certificates>. Code = 0
+2026-04-21 09:26:56 +0000  Response payload: {
+  "data" : [ {
+    "type" : "certificates",
+    "id" : "6RD8Y6KSS9",
+    "attributes" : {
+      "requesterEmail" : "konstantinpicugin@gmail.com",
+      "serialNumber" : "414A2B5A1571925B690C952E8AA0A3BE",
+      "certificateContent" : "MIIF5zCCBM+gAwIBAgIQQUorWhVxkltpDJUuiqCjvjANBgkqhkiG9w0BAQsFADB1MUQwQgYDVQQDDDtBcHBsZSBXb3JsZHdpZGUgRGV2ZWxvcGVyIFJlbGF0aW9ucyBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTELMAkGA1UECwwCRzMxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMB4XDTI2MDQyMDE0MzA0NloXDTI3MDQyMDE0MzA0NVowgZsxGjAYBgoJkiaJk/IsZAEBDApRM005VVRSSlRBMT0wOwYDVQQDDDRBcHBsZSBEaXN0cmlidXRpb246IEtvbnN0YW50aW4gUGljaHVnaW4gKFEzTTlVVFJKVEEpMRMwEQYDVQQLDApRM005VVRSSlRBMRwwGgYDVQQKDBNLb25zdGFudGluIFBpY2h1Z2luMQswCQYDVQQGEwJVUzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALhPT346SwTsRGC7dJA0t4mjQL6abwyT5pUpPjjZBJimd5Hx6VN9gLYve3M6b+Qih6IWfgikyuJd4rHWw06WvNZ8HrZpbNNxOXeomb4dJM7cDsaHo1523yStmnM6UQFHPvEHKfy8WkmXsI9eFyR6BzWIi8HtTPHQlV5bWEta+qNvPJu1X1Cc13AQI91YtvccFiAvltrJbZNL8V38OMasMJhPVTIW+nv9YcVgj9KU9zqCbNLBQLofpyKjokVyuz0JX9q6LDuRVl3PWLc/tD9NMdoITXjx29eetOTGQkWQMQ0ZEhTNLPoDoadVLJMFxQA6/6viUhgrl7R/RzaevAOgQ8kCAwEAAaOCAkowggJGMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUCf7AFZD5r2QKkhK5JihjDJfsp7IwcAYIKwYBBQUHAQEEZDBiMC0GCCsGAQUFBzAChiFodHRwOi8vY2VydHMuYXBwbGUuY29tL3d3ZHJnMy5kZXIwMQYIKwYBBQUHMAGGJWh0dHA6Ly9vY3NwLmFwcGxlLmNvbS9vY3NwMDMtd3dkcmczMTEwggEeBgNVHSAEggEVMIIBETCCAQ0GCSqGSIb3Y2QFATCB/zCBwwYIKwYBBQUHAgIwgbYMgbNSZWxpYW5jZSBvbiB0aGlzIGNlcnRpZmljYXRlIGJ5IGFueSBwYXJ0eSBhc3N1bWVzIGFjY2VwdGFuY2Ugb2YgdGhlIHRoZW4gYXBwbGljYWJsZSBzdGFuZGFyZCB0ZXJtcyBhbmQgY29uZGl0aW9ucyBvZiB1c2UsIGNlcnRpZmljYXRlIHBvbGljeSBhbmQgY2VydGlmaWNhdGlvbiBwcmFjdGljZSBzdGF0ZW1lbnRzLjA3BggrBgEFBQcCARYraHR0cHM6Ly93d3cuYXBwbGUuY29tL2NlcnRpZmljYXRlYXV0aG9yaXR5LzAWBgNVHSUBAf8EDDAKBggrBgEFBQcDAzAdBgNVHQ4EFgQUwwPXR6q/rkBFUX3j2TC/9HtTTrswDgYDVR0PAQH/BAQDAgeAMBMGCiqGSIb3Y2QGAQcBAf8EAgUAMBAGCiqGSIb3Y2QGASAEAgUAMBMGCiqGSIb3Y2QGAQQBAf8EAgUAMA0GCSqGSIb3DQEBCwUAA4IBAQBDX/kgJiKnHU8vReZrtxFcOgq9vruigijmdAPVZtiD02G9RYn9jiVYyQYUlbrMz7VKcmGFmS+9w0+IXhv1A7fBERHQfn74B4UOfSZoT/FA5V/IZrmFNj81czegxBxcZ6IexmGk5EI4ocI/rQEswTrdfyGFpIuWbNo5Whf9vuGCqrCvk+j72kEgv0txEIXAaHkjwV+ZH+DyxL4nPpJoOhYvwEr9eJkUEidyiMYHa8Klzn3D3M/ZkZIcoY8+ndhqo2guFn0bwhgEN7UkpLqwT1GWUr37oX33Z4GUahdmze3NjodcSPOYDHCurhCaGqhkv3M3bM4sAwRWQPKV9tKkt2fK",
+      "displayName" : "Konstantin Pichugin",
+      "requesterLastName" : "Pichugin",
+      "csrContent" : null,
+      "machineName" : null,
+      "platform" : null,
+      "requesterFirstName" : "Konstantin",
+      "machineId" : null,
+      "name" : "Apple Distribution: Konstantin Pichugin",
+      "responseId" : "6e6d8b3e-d368-4e0c-988a-484cac8ef90d",
+      "expirationDate" : "2027-04-20T14:30:45.000+00:00",
+      "certificateType" : "DISTRIBUTION_MANAGED"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/certificates/6RD8Y6KSS9"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/certificates?filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+2026-04-21 09:26:56 +0000  Sending request 6511668D-CB08-4AD2-802D-2F7E161D3EFD to <https://developerservices3.apple.com/services/v1/batch> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 488;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = u8pbi63j2h630376hq4ca84d3f7ut46qrss9h842t9ek4qpn2kh;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"data":{"type":"batch","attributes":{"teamId":"Q3M9UTRJTA","resourceVersion":"1","resourceList":[{"data":{"type":"codeSignatures","attributes":{"cdHashSha256":"6EA248E4DA43A0E7E7BD086035E61AD2D2D4D192471C0722956B70A134555E24","teamId":"Q3M9UTRJTA","name":"0","digestHash":"6EA248E4DA43A0E7E7BD086035E61AD2D2D4D192471C0722956B70A134555E24"},"relationships":{"bundleId":{"data":{"id":"49R4S65D4V","type":"bundleIds"}},"certificate":{"data":{"id":"6RD8Y6KSS9","type":"certificates"}}}}}]}}}
+2026-04-21 09:26:57 +0000  Received response for 6511668D-CB08-4AD2-802D-2F7E161D3EFD @ <https://developerservices3.apple.com/services/v1/batch>. Code = 0
+2026-04-21 09:26:57 +0000  Response payload: {
+  "data" : {
+    "type" : "batch",
+    "id" : "a7fc8af0-09c3-4030-b13c-7d64c2fff015",
+    "attributes" : {
+      "responseId" : "a7fc8af0-09c3-4030-b13c-7d64c2fff015",
+      "resourceList" : [ {
+        "type" : "codeSignatures",
+        "id" : "b8af181a-91ed-40ff-8dae-ff71fdfb2986",
+        "attributes" : {
+          "digestHash" : "6EA248E4DA43A0E7E7BD086035E61AD2D2D4D192471C0722956B70A134555E24",
+          "cdHashSha256" : "6EA248E4DA43A0E7E7BD086035E61AD2D2D4D192471C0722956B70A134555E24",
+          "signature" : "MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGggDCCBecwggTPoAMCAQICEEFKK1oVcZJbaQyVLoqgo74wDQYJKoZIhvcNAQELBQAwdTFEMEIGA1UEAww7QXBwbGUgV29ybGR3aWRlIERldmVsb3BlciBSZWxhdGlvbnMgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxCzAJBgNVBAsMAkczMRMwEQYDVQQKDApBcHBsZSBJbmMuMQswCQYDVQQGEwJVUzAeFw0yNjA0MjAxNDMwNDZaFw0yNzA0MjAxNDMwNDVaMIGbMRowGAYKCZImiZPyLGQBAQwKUTNNOVVUUkpUQTE9MDsGA1UEAww0QXBwbGUgRGlzdHJpYnV0aW9uOiBLb25zdGFudGluIFBpY2h1Z2luIChRM005VVRSSlRBKTETMBEGA1UECwwKUTNNOVVUUkpUQTEcMBoGA1UECgwTS29uc3RhbnRpbiBQaWNodWdpbjELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC4T09+OksE7ERgu3SQNLeJo0C+mm8Mk+aVKT442QSYpneR8elTfYC2L3tzOm/kIoeiFn4IpMriXeKx1sNOlrzWfB62aWzTcTl3qJm+HSTO3A7Gh6Nedt8krZpzOlEBRz7xByn8vFpJl7CPXhckegc1iIvB7Uzx0JVeW1hLWvqjbzybtV9QnNdwECPdWLb3HBYgL5bayW2TS/Fd/DjGrDCYT1UyFvp7/WHFYI/SlPc6gmzSwUC6H6cio6JFcrs9CV/auiw7kVZdz1i3P7Q/TTHaCE148dvXnrTkxkJFkDENGRIUzSz6A6GnVSyTBcUAOv+r4lIYK5e0f0c2nrwDoEPJAgMBAAGjggJKMIICRjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFAn+wBWQ+a9kCpISuSYoYwyX7KeyMHAGCCsGAQUFBwEBBGQwYjAtBggrBgEFBQcwAoYhaHR0cDovL2NlcnRzLmFwcGxlLmNvbS93d2RyZzMuZGVyMDEGCCsGAQUFBzABhiVodHRwOi8vb2NzcC5hcHBsZS5jb20vb2NzcDAzLXd3ZHJnMzExMIIBHgYDVR0gBIIBFTCCAREwggENBgkqhkiG92NkBQEwgf8wgcMGCCsGAQUFBwICMIG2DIGzUmVsaWFuY2Ugb24gdGhpcyBjZXJ0aWZpY2F0ZSBieSBhbnkgcGFydHkgYXNzdW1lcyBhY2NlcHRhbmNlIG9mIHRoZSB0aGVuIGFwcGxpY2FibGUgc3RhbmRhcmQgdGVybXMgYW5kIGNvbmRpdGlvbnMgb2YgdXNlLCBjZXJ0aWZpY2F0ZSBwb2xpY3kgYW5kIGNlcnRpZmljYXRpb24gcHJhY3RpY2Ugc3RhdGVtZW50cy4wNwYIKwYBBQUHAgEWK2h0dHBzOi8vd3d3LmFwcGxlLmNvbS9jZXJ0aWZpY2F0ZWF1dGhvcml0eS8wFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwMwHQYDVR0OBBYEFMMD10eqv65ARVF949kwv/R7U067MA4GA1UdDwEB/wQEAwIHgDATBgoqhkiG92NkBgEHAQH/BAIFADAQBgoqhkiG92NkBgEgBAIFADATBgoqhkiG92NkBgEEAQH/BAIFADANBgkqhkiG9w0BAQsFAAOCAQEAQ1/5ICYipx1PL0Xma7cRXDoKvb67ooIo5nQD1WbYg9NhvUWJ/Y4lWMkGFJW6zM+1SnJhhZkvvcNPiF4b9QO3wRER0H5++AeFDn0maE/xQOVfyGa5hTY/NXM3oMQcXGeiHsZhpORCOKHCP60BLME63X8hhaSLlmzaOVoX/b7hgqqwr5Po+9pBIL9LcRCFwGh5I8FfmR/g8sS+Jz6SaDoWL8BK/XiZFBIncojGB2vCpc59w9zP2ZGSHKGPPp3YaqNoLhZ9G8IYBDe1JKS6sE9RllK9+6F992eBlGoXZs3tzY6HXEjzmAxwrq4QmhqoZL9zN2zOLAMEVkDylfbSpLdnyjCCBFEwggM5oAMCAQICEHyvaQoltzn+e5tEesF4xe4wDQYJKoZIhvcNAQELBQAwYjELMAkGA1UEBhMCVVMxEzARBgNVBAoTCkFwcGxlIEluYy4xJjAkBgNVBAsTHUFwcGxlIENlcnRpZmljYXRpb24gQXV0aG9yaXR5MRYwFAYDVQQDEw1BcHBsZSBSb290IENBMB4XDTIwMDIxOTE4MTM0N1oXDTMwMDIyMDAwMDAwMFowdTFEMEIGA1UEAww7QXBwbGUgV29ybGR3aWRlIERldmVsb3BlciBSZWxhdGlvbnMgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxCzAJBgNVBAsMAkczMRMwEQYDVQQKDApBcHBsZSBJbmMuMQswCQYDVQQGEwJVUzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANj1ifyoWQuHx0yRLi1WkNN4HaQw6aVI7wtDvy2E+yRdRRvl61k2ElxUZJ5sYi20xpfKzDz21gaR/OUCphxqtHnVZ8us6T8HEeGEvEcdZo45oui0Se060uEQYHqOk4zKwNoMwIPQ4/mR1qeMyMFz4q5G0WKdkqiQYDd9aJbNjeD8m/p4u+N7ry0X3Vv+gFkjdRe4EsHtG+U0zv4itZ5JsOVVv4+EojyousWGlRbkAMmfA9DMszoWe9YFXJ3rR64NtS2MDmlNQNBLTDsEno0hsawuQ1QwzsGKhpSYS99qDT/++xyulxfCeAow4F8fVDtJtyUAGjeC0laXpVJJfGA4m+8CAwEAAaOB7zCB7DASBgNVHRMBAf8ECDAGAQH/AgEAMB8GA1UdIwQYMBaAFCvQaUeUdgn+9GuNLkCm90dNfwheMEQGCCsGAQUFBwEBBDgwNjA0BggrBgEFBQcwAYYoaHR0cDovL29jc3AuYXBwbGUuY29tL29jc3AwMy1hcHBsZXJvb3RjYTAuBgNVHR8EJzAlMCOgIaAfhh1odHRwOi8vY3JsLmFwcGxlLmNvbS9yb290LmNybDAdBgNVHQ4EFgQUCf7AFZD5r2QKkhK5JihjDJfsp7IwDgYDVR0PAQH/BAQDAgEGMBAGCiqGSIb3Y2QGAgEEAgUAMA0GCSqGSIb3DQEBCwUAA4IBAQCtZRPo9uCBd0QCR0K+X6U5IOpiqf3FkMlzE9Wem9CqD42Ny+0Bz2woQFvHVSRB+PzPwbUj6dzs8W/KgB13wsRhSSVnrw/KOSWt0+N6zDMoDQ4uoVdAc/rmXK4GUSnt44UMT2HcMhaLd9BEyl1yAzFGnK6bQBr69ODTPvovjGafl8RUWe/SSPQHmUlgWRnH3ZTRwMFsf3gh7wzrO2yZgktSYDi1OYJt7FIxU74PkUxJSXSPplHLhEdOHXUnbr350lzzf8JsCwk24mTkwjcDFBnV6mqUqqnb/vaaCGeL7yu4qhdJg6/Py7zpz+qVcbC0RaLM5YeqCsNBOnlc2lA0nZU7MIIEuzCCA6OgAwIBAgIBAjANBgkqhkiG9w0BAQUFADBiMQswCQYDVQQGEwJVUzETMBEGA1UEChMKQXBwbGUgSW5jLjEmMCQGA1UECxMdQXBwbGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxFjAUBgNVBAMTDUFwcGxlIFJvb3QgQ0EwHhcNMDYwNDI1MjE0MDM2WhcNMzUwMjA5MjE0MDM2WjBiMQswCQYDVQQGEwJVUzETMBEGA1UEChMKQXBwbGUgSW5jLjEmMCQGA1UECxMdQXBwbGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxFjAUBgNVBAMTDUFwcGxlIFJvb3QgQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDkkakJH5HbHkdQ6wXtXnmELes2oldMVeyLGYne+Uts9QerIjAC6Bg++FAJ039BqJj50cpmnCRrEdCju+QbKsMflZ56DKRHi1vUFjczy8QPTc4UadHJGXL1XQ7Vf1+b8iUDulWPTV0N8WQ1IxVLFVkds5T39pyez1C6wVhQZ48ItCD3y6wsIG9wtj8BMIy3Q88PnT3zK0koGsj+zrW5DtleHNbLPbU6rfQPDgCSC7EhFi501TwN22IWq6NxkkdTVcGvL0Gz+PvjcM3mo0xFfh9Ma1CWQYnEdGILEINBhzOKgbEwWOxaBDKMaLOPHd5lc/9nXmW8Sdh2nzMUZaF3lMktAgMBAAGjggF6MIIBdjAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUK9BpR5R2Cf70a40uQKb3R01/CF4wHwYDVR0jBBgwFoAUK9BpR5R2Cf70a40uQKb3R01/CF4wggERBgNVHSAEggEIMIIBBDCCAQAGCSqGSIb3Y2QFATCB8jAqBggrBgEFBQcCARYeaHR0cHM6Ly93d3cuYXBwbGUuY29tL2FwcGxlY2EvMIHDBggrBgEFBQcCAjCBthqBs1JlbGlhbmNlIG9uIHRoaXMgY2VydGlmaWNhdGUgYnkgYW55IHBhcnR5IGFzc3VtZXMgYWNjZXB0YW5jZSBvZiB0aGUgdGhlbiBhcHBsaWNhYmxlIHN0YW5kYXJkIHRlcm1zIGFuZCBjb25kaXRpb25zIG9mIHVzZSwgY2VydGlmaWNhdGUgcG9saWN5IGFuZCBjZXJ0aWZpY2F0aW9uIHByYWN0aWNlIHN0YXRlbWVudHMuMA0GCSqGSIb3DQEBBQUAA4IBAQBcNplMLXi37Yyb3PN3m/J20ncwT8EfhYOFG5k9RzfyqZtAjizUsZAS2L70c5vu0mQPy3lPNNiiPvl4/2vIB+x9OYOLUyDTOMSxv5pPCmv/K/xZpwUJfBdAVhEedNO3iyM7R6PVbyTi69G3cN8PReEnyvFteO3ntRcXqNx+IjXKJdXZD9Zr1KIkIxH3oayPc4FgxhtbCS+SsvhESPBgOJ4V9T0mZyCKM2r3DYLP3uujL/lTaltkwGMzd/c6ByxW69oPIQ7aunMZT7XZNn/Bh1XZp5m5MkL72NVxnn6hUrcbvZNCJBIqxw8dtk2cXmPIS4AXUKqK1drk/NAJBzewdXUhAAAxggNiMIIDXgIBATCBiTB1MUQwQgYDVQQDDDtBcHBsZSBXb3JsZHdpZGUgRGV2ZWxvcGVyIFJlbGF0aW9ucyBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTELMAkGA1UECwwCRzMxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTAhBBSitaFXGSW2kMlS6KoKO+MA0GCWCGSAFlAwQCAQUAoIIBqTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjA0MjEwOTI2NTdaMC8GCSqGSIb3DQEJBDEiBCBuokjk2kOg5+e9CGA15hrS0tTRkkccByKVa3ChNFVeJDA8BgkqhkiG92NkCQIxLzAtBglghkgBZQMEAgEEIG6iSOTaQ6Dn570IYDXmGtLS1NGSRxwHIpVrcKE0VV4kMIH/BgkqhkiG92NkCQExgfEEge48IURPQ1RZUEUgcGxpc3QgUFVCTElDICItLy9BcHBsZS8vRFREIFBMSVNUIDEuMC8vRU4iICJodHRwOi8vd3d3LmFwcGxlLmNvbS9EVERzL1Byb3BlcnR5TGlzdC0xLjAuZHRkIj4KPHBsaXN0IHZlcnNpb249IjEuMCI+CjxkaWN0PgoJPGtleT5jZGhhc2hlczwva2V5PgoJPGFycmF5PgoJCTxkYXRhPgoJCWJxSkk1TnBEb09mbnZRaGdOZVlhMHRMVTBaST0KCQk8L2RhdGE+Cgk8L2FycmF5Pgo8L2RpY3Q+CjwvcGxpc3Q+MA0GCSqGSIb3DQEBCwUABIIBAClIvyGTIW5GCZDvfpQZ5Js4Bf32Al4l1jhciD0WJxJMEig8SXvXw82Pl2v+QgVWvLYRfsUzh6WWsmTBInU7RHh//0i5O7nm0OxYgo0iiMLX7t50+TCt5MpAWj4bRtJq2l3ppcAqsrpDI/DXE6rljEBTI+K4PcrAOqkdhC5FK0Aw+lq7Jdvj6zjk6MN/QeZbLd7j/mH4CtGQYM/1qBxEpkBYnDdNSdMlRVA0OILLRFmJ1qcDJOqgSRPIwAmrLuS0lTurc/kTq5nYUsiOD2pFvrLEtjlFwt7V/NuXl8Iw4aqTftBN2keGy39hj7wJrnk9bUOKkEu9j75Xqv3UW5ESfQYAAAAAAAA=",
+          "name" : "0",
+          "responseId" : "a7fc8af0-09c3-4030-b13c-7d64c2fff015",
+          "cmsSignature" : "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",
+          "timestamp" : false
+        },
+        "relationships" : {
+          "bundleId" : {
+            "data" : {
+              "type" : "bundleIds",
+              "id" : "49R4S65D4V"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/b8af181a-91ed-40ff-8dae-ff71fdfb2986/relationships/bundleId"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/b8af181a-91ed-40ff-8dae-ff71fdfb2986/bundleId"
+              }
+            }
+          },
+          "certificate" : {
+            "data" : {
+              "type" : "certificates",
+              "id" : "6RD8Y6KSS9"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/b8af181a-91ed-40ff-8dae-ff71fdfb2986/relationships/certificate"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/b8af181a-91ed-40ff-8dae-ff71fdfb2986/certificate"
+              }
+            }
+          }
+        },
+        "links" : {
+          "self" : {
+            "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/b8af181a-91ed-40ff-8dae-ff71fdfb2986"
+          }
+        }
+      } ],
+      "resourceVersion" : "1"
+    },
+    "links" : {
+      "self" : "https://developerservices3.apple.com:443/services/v1/batch/a7fc8af0-09c3-4030-b13c-7d64c2fff015"
+    }
+  },
+  "links" : {
+    "self" : "https://developerservices3.apple.com:443/services/v1/batch"
+  }
+}
+
+2026-04-21 09:26:57 +0000  Remote signature for /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex (arch: arm64) is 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
+2026-04-21 09:26:57 +0000  invoking codesign: <NSConcreteTask: 0x745c70820; launchPath='/usr/bin/codesign', arguments='(
+    "-e",
+    "--edit-cms",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/cms~~~aCQkCq",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex"
+)'>
+2026-04-21 09:26:57 +0000  codesign output: 
+2026-04-21 09:26:57 +0000  Entitlements for <IDEDistributionItem: 0x7276969a0; bundleID='com.sharxapps.connect.SharXPacketTunnel', path='<DVTFilePath:0x74eec2e60:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x732249320; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbc840; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXPacketTunnel";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXPacketTunnel', executablePath='<DVTFilePath:0x74eec2bc0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXPacketTunnel";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:57 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-21 09:26:57 +0000  Entitlements for <IDEDistributionItem: 0x7276969a0; bundleID='com.sharxapps.connect.SharXPacketTunnel', path='<DVTFilePath:0x74eec2e60:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x732249320; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbff00; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXPacketTunnel";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXPacketTunnel', executablePath='<DVTFilePath:0x74eec2bc0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXPacketTunnel";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:57 +0000  Writing entitlements for <IDEDistributionItem: 0x7276969a0; bundleID='com.sharxapps.connect.SharXPacketTunnel', path='<DVTFilePath:0x74eec2e60:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x732249320; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbff00; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect.SharXPacketTunnel";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect.SharXPacketTunnel', executablePath='<DVTFilePath:0x74eec2bc0:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel'>', hardenedRuntime='0'>'> to: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~kJvePo
+2026-04-21 09:26:58 +0000  invoking codesign: <NSConcreteTask: 0x745c73070; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    "-",
+    "--signature-size",
+    16000,
+    "--entitlements",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~kJvePo",
+    "--requirements",
+    "=designated => anchor apple generic and identifier \"com.sharxapps.connect.SharXPacketTunnel\" and certificate leaf[subject.CN] = \"Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)\" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--omit-adhoc-flag",
+    "--team-identifier",
+    Q3M9UTRJTA,
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex"
+)'>
+2026-04-21 09:26:58 +0000  codesign output: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex: replacing existing signature
+/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex: signed bundle with Mach-O thin (arm64) [com.sharxapps.connect.SharXPacketTunnel]
+2026-04-21 09:26:58 +0000  Remote code signing '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex' with signature slices '[<DVTCodeSignatureSlice: 0x72d5eb540; architecture='arm64', cmsDigest='<DVTCodeSignatureHash: 0x74e4bb3e0; digestAlgorithmDescription='sha256', cdHashHexEncoded='96a8ab6f121723d2c79a56cc430b25d9e00eebd91941979491e17f1f204313e6'>', codeSignatureHashes='{(
+    <DVTCodeSignatureHash: 0x74e4b8c40; digestAlgorithmDescription='sha256', cdHashHexEncoded='96a8ab6f121723d2c79a56cc430b25d9e00eebd91941979491e17f1f204313e6'>
+)}', cmsHexEncoded=''>]' and configuration 'RemoteSigningToolConfiguration(path: <DVTFilePath:0x74eed6220:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex'>, signingCertificate: <DVTSigningCertificate: 0x726cbd380; name='Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)', hash='74A6A6AC87E985A945B40B85E84F36847B5B30AA', serialNumber='414A2B5A1571925B690C952E8AA0A3BE', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-04-20 14:30:46 +0000''>, session: <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>, team: <DVTPortalTeam: 0x73dec91c0; name='Konstantin Pichugin', teamID='Q3M9UTRJTA', type='Individual', memberships='(
+    "<DVTPortalMembership: 0x72cb6d650; programs='{(\n    <DVTPortalProgram: 0x734a59400; <DVTPortalProgram: 0x734a59400; identifier='Xcode.Portal.Program.iOS'>>\n)}'>",
+    "<DVTPortalMembership: 0x72cb6d0e0; programs='{(\n    <DVTPortalProgram: 0x7347c0dc0; <DVTPortalProgram: 0x7347c0dc0; identifier='Xcode.Portal.Program.Mac'>>\n)}'>"
+)'>, codeResourcesDictionary: [AnyHashable("files"): {
+    "Info.plist" = {length = 20, bytes = 0xdaa68203b21793e2f50b8bec0e0d9e42d0468a47};
+    "Metadata.appintents/extract.actionsdata" = {length = 20, bytes = 0x4685c078f39fbdc6e81773dac5c940830864ac33};
+    "Metadata.appintents/version.json" = {length = 20, bytes = 0x8c1695fdd8bb9afce0e68478a7b0acd98823a99a};
+    "SharXCore_SharXCore.bundle/Info.plist" = {length = 20, bytes = 0x63b51d90132b340295da48e112ede3d51a390f7f};
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x5a21601db7afeb42b432edc6e517684da4031116};
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x530410d3d4cb16525f333451accff6717d423f68};
+        optional = 1;
+    };
+    "embedded.mobileprovision" = {length = 20, bytes = 0xa55b9985540e6daf7f72303a6546cc77d0a012a6};
+}, AnyHashable("files2"): {
+    "Metadata.appintents/extract.actionsdata" =     {
+        hash2 = {length = 32, bytes = 0x8961d0a7 228f7a3e 1e7e1206 58c31753 ... 1ea4e8b2 3fea0c2c };
+    };
+    "Metadata.appintents/version.json" =     {
+        hash2 = {length = 32, bytes = 0xe42b392c e7d4ffb4 053760e8 76effd28 ... 2f97ff68 458a3713 };
+    };
+    "SharXCore_SharXCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x42020748 4a4ddbb2 022906b6 f93f439a ... 5f253ce3 f63fcfe6 };
+    };
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0xddf4e685 cf2c3251 cf16841f 07c8ab3c ... ff3a8d15 38dabd23 };
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x20e33092 e44694e6 2c46d033 25bcc332 ... 53a1e47c 99754fe3 };
+        optional = 1;
+    };
+    "embedded.mobileprovision" =     {
+        hash2 = {length = 32, bytes = 0xf0c187ec 55e7831b b61bfb12 96fae296 ... 6b6b1932 d7f9193a };
+    };
+}, AnyHashable("rules"): {
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^version.plist$" = 1;
+}, AnyHashable("rules2"): {
+    ".*\\.dSYM($|/)" =     {
+        weight = 11;
+    };
+    "^(.*/)?\\.DS_Store$" =     {
+        omit = 1;
+        weight = 2000;
+    };
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^Info\\.plist$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^PkgInfo$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^embedded\\.provisionprofile$" =     {
+        weight = 20;
+    };
+    "^version\\.plist$" =     {
+        weight = 20;
+    };
+}], enableSignatureValidation: true, logAspect: <DVTLogAspect:0x72fa71920:IDEDistributionPipeline:level=verbose(3):effective-level=verbose(3)>)'
+2026-04-21 09:26:58 +0000  Sending request 052A788D-98D0-49F3-90BB-2E509A6D55B3 to <https://developerservices2.apple.com/services/v1/certificates> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 113;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = qi3ln634govtmuoak7ngiig9v3ajel0buuikbv36aeoh3fs2g0r;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-HTTP-Method-Override" = GET;
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=Q3M9UTRJTA&filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"}
+2026-04-21 09:26:58 +0000  Received response for 052A788D-98D0-49F3-90BB-2E509A6D55B3 @ <https://developerservices2.apple.com/services/v1/certificates>. Code = 0
+2026-04-21 09:26:58 +0000  Response payload: {
+  "data" : [ {
+    "type" : "certificates",
+    "id" : "6RD8Y6KSS9",
+    "attributes" : {
+      "requesterEmail" : "konstantinpicugin@gmail.com",
+      "serialNumber" : "414A2B5A1571925B690C952E8AA0A3BE",
+      "certificateContent" : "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",
+      "displayName" : "Konstantin Pichugin",
+      "requesterLastName" : "Pichugin",
+      "csrContent" : null,
+      "machineName" : null,
+      "platform" : null,
+      "requesterFirstName" : "Konstantin",
+      "machineId" : null,
+      "name" : "Apple Distribution: Konstantin Pichugin",
+      "responseId" : "efa99ecf-822e-45d2-85ab-1f70103b4239",
+      "expirationDate" : "2027-04-20T14:30:45.000+00:00",
+      "certificateType" : "DISTRIBUTION_MANAGED"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/certificates/6RD8Y6KSS9"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/certificates?filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+2026-04-21 09:26:58 +0000  Sending request 4831BAB0-52D7-487C-956E-C10F5DC2B2CD to <https://developerservices3.apple.com/services/v1/batch> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 488;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = qi3ln634govtmuoak7ngiig9v3ajel0buuikbv36aeoh3fs2g0r;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"data":{"type":"batch","attributes":{"resourceList":[{"data":{"relationships":{"certificate":{"data":{"id":"6RD8Y6KSS9","type":"certificates"}},"bundleId":{"data":{"id":"423SGC2YF3","type":"bundleIds"}}},"type":"codeSignatures","attributes":{"name":"0","digestHash":"96A8AB6F121723D2C79A56CC430B25D9E00EEBD91941979491E17F1F204313E6","cdHashSha256":"96A8AB6F121723D2C79A56CC430B25D9E00EEBD91941979491E17F1F204313E6","teamId":"Q3M9UTRJTA"}}}],"teamId":"Q3M9UTRJTA","resourceVersion":"1"}}}
+2026-04-21 09:26:58 +0000  Received response for 4831BAB0-52D7-487C-956E-C10F5DC2B2CD @ <https://developerservices3.apple.com/services/v1/batch>. Code = 0
+2026-04-21 09:26:58 +0000  Response payload: {
+  "data" : {
+    "type" : "batch",
+    "id" : "27789d3d-c7fd-4de2-b103-ecd44c646a9d",
+    "attributes" : {
+      "responseId" : "27789d3d-c7fd-4de2-b103-ecd44c646a9d",
+      "resourceList" : [ {
+        "type" : "codeSignatures",
+        "id" : "bf13872a-6677-4c57-8c39-698b2de38204",
+        "attributes" : {
+          "digestHash" : "96A8AB6F121723D2C79A56CC430B25D9E00EEBD91941979491E17F1F204313E6",
+          "cdHashSha256" : "96A8AB6F121723D2C79A56CC430B25D9E00EEBD91941979491E17F1F204313E6",
+          "signature" : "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",
+          "name" : "0",
+          "responseId" : "27789d3d-c7fd-4de2-b103-ecd44c646a9d",
+          "cmsSignature" : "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",
+          "timestamp" : false
+        },
+        "relationships" : {
+          "bundleId" : {
+            "data" : {
+              "type" : "bundleIds",
+              "id" : "423SGC2YF3"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/bf13872a-6677-4c57-8c39-698b2de38204/relationships/bundleId"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/bf13872a-6677-4c57-8c39-698b2de38204/bundleId"
+              }
+            }
+          },
+          "certificate" : {
+            "data" : {
+              "type" : "certificates",
+              "id" : "6RD8Y6KSS9"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/bf13872a-6677-4c57-8c39-698b2de38204/relationships/certificate"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/bf13872a-6677-4c57-8c39-698b2de38204/certificate"
+              }
+            }
+          }
+        },
+        "links" : {
+          "self" : {
+            "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/bf13872a-6677-4c57-8c39-698b2de38204"
+          }
+        }
+      } ],
+      "resourceVersion" : "1"
+    },
+    "links" : {
+      "self" : "https://developerservices3.apple.com:443/services/v1/batch/27789d3d-c7fd-4de2-b103-ecd44c646a9d"
+    }
+  },
+  "links" : {
+    "self" : "https://developerservices3.apple.com:443/services/v1/batch"
+  }
+}
+
+2026-04-21 09:26:58 +0000  Remote signature for /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex (arch: arm64) is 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
+2026-04-21 09:26:58 +0000  invoking codesign: <NSConcreteTask: 0x745c73070; launchPath='/usr/bin/codesign', arguments='(
+    "-e",
+    "--edit-cms",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/cms~~~SIsgil",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex"
+)'>
+2026-04-21 09:26:58 +0000  codesign output: 
+2026-04-21 09:26:58 +0000  Entitlements for <IDEDistributionItem: 0x7276940c0; bundleID='com.sharxapps.connect', path='<DVTFilePath:0x74eec1c70:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x727697360; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbc840; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect', executablePath='<DVTFilePath:0x728c06880:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/SharXConnect'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:58 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-21 09:26:58 +0000  Entitlements for <IDEDistributionItem: 0x7276940c0; bundleID='com.sharxapps.connect', path='<DVTFilePath:0x74eec1c70:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x727697360; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbff00; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect', executablePath='<DVTFilePath:0x728c06880:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/SharXConnect'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 0;
+}
+2026-04-21 09:26:58 +0000  Writing entitlements for <IDEDistributionItem: 0x7276940c0; bundleID='com.sharxapps.connect', path='<DVTFilePath:0x74eec1c70:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x727697360; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x726cbff00; name='Apple Development: konstantinpicugin@gmail.com (V67AS6NLQ2)', hash='A9F52F19C9F30D48C7D37867774E5667620BA167', serialNumber='69BDAE3EE9908ACFA9DDF0B70EAB9926', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-04-10 16:11:00 +0000''>', entitlements='{
+    "application-identifier" = "Q3M9UTRJTA.com.sharxapps.connect";
+    "com.apple.developer.networking.networkextension" =     (
+        "packet-tunnel-provider"
+    );
+    "com.apple.developer.networking.vpn.api" =     (
+        "allow-vpn"
+    );
+    "com.apple.developer.team-identifier" = Q3M9UTRJTA;
+    "com.apple.security.application-groups" =     (
+        "group.com.sharxapps.connect"
+    );
+    "get-task-allow" = 1;
+}', teamID='Q3M9UTRJTA', identifier='com.sharxapps.connect', executablePath='<DVTFilePath:0x728c06880:'/Users/k.pichugin/Library/Developer/Xcode/Archives/2026-04-21/SharX Connect 21.04.2026, 12.22.xcarchive/Products/Applications/SharXConnect.app/SharXConnect'>', hardenedRuntime='0'>'> to: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~UHqE39
+2026-04-21 09:26:59 +0000  invoking codesign: <NSConcreteTask: 0x745c737a0; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    "-",
+    "--signature-size",
+    16000,
+    "--entitlements",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/entitlements~~~UHqE39",
+    "--requirements",
+    "=designated => anchor apple generic and identifier \"com.sharxapps.connect\" and certificate leaf[subject.CN] = \"Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)\" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--omit-adhoc-flag",
+    "--team-identifier",
+    Q3M9UTRJTA,
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app"
+)'>
+2026-04-21 09:26:59 +0000  codesign output: /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app: replacing existing signature
+/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app: signed app bundle with Mach-O thin (arm64) [com.sharxapps.connect]
+2026-04-21 09:26:59 +0000  Remote code signing '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app' with signature slices '[<DVTCodeSignatureSlice: 0x72d5eb4b0; architecture='arm64', cmsDigest='<DVTCodeSignatureHash: 0x74e4b4ac0; digestAlgorithmDescription='sha256', cdHashHexEncoded='06a8cdaa0e859c69991c1763e66876c5e06773b4970b39671bc990587a55b572'>', codeSignatureHashes='{(
+    <DVTCodeSignatureHash: 0x74e4b6e20; digestAlgorithmDescription='sha256', cdHashHexEncoded='06a8cdaa0e859c69991c1763e66876c5e06773b4970b39671bc990587a55b572'>
+)}', cmsHexEncoded=''>]' and configuration 'RemoteSigningToolConfiguration(path: <DVTFilePath:0x74de54c40:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app'>, signingCertificate: <DVTSigningCertificate: 0x726c52700; name='Apple Distribution: Konstantin Pichugin (Q3M9UTRJTA)', hash='74A6A6AC87E985A945B40B85E84F36847B5B30AA', serialNumber='414A2B5A1571925B690C952E8AA0A3BE', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-04-20 14:30:46 +0000''>, session: <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>, team: <DVTPortalTeam: 0x73dec8c80; name='Konstantin Pichugin', teamID='Q3M9UTRJTA', type='Individual', memberships='(
+    "<DVTPortalMembership: 0x72cb6e520; programs='{(\n    <DVTPortalProgram: 0x734a59400; <DVTPortalProgram: 0x734a59400; identifier='Xcode.Portal.Program.iOS'>>\n)}'>",
+    "<DVTPortalMembership: 0x72cb6e5b0; programs='{(\n    <DVTPortalProgram: 0x7347c0dc0; <DVTPortalProgram: 0x7347c0dc0; identifier='Xcode.Portal.Program.Mac'>>\n)}'>"
+)'>, codeResourcesDictionary: [AnyHashable("files2"): {
+    "AppIcon60x60@2x.png" =     {
+        hash2 = {length = 32, bytes = 0xb496aedc 102478ce 1f950a86 9de16347 ... 7d2813e2 0dc470ad };
+    };
+    "AppIcon76x76@2x~ipad.png" =     {
+        hash2 = {length = 32, bytes = 0x200ae08b 6f9caa7b 3cee287f 985e3d3b ... b8858830 68e5868a };
+    };
+    "Assets.car" =     {
+        hash2 = {length = 32, bytes = 0xd79dec32 c89e4bfd 30295d06 04eae99d ... 98ad919a 6ce2f7ad };
+    };
+    "Metadata.appintents/extract.actionsdata" =     {
+        hash2 = {length = 32, bytes = 0x30d9ca0a b579a6f4 9ed4eae1 cea3344f ... c4ddd5af 348c1ab0 };
+    };
+    "Metadata.appintents/version.json" =     {
+        hash2 = {length = 32, bytes = 0xe42b392c e7d4ffb4 053760e8 76effd28 ... 2f97ff68 458a3713 };
+    };
+    "PlugIns/SharXConnectWidgets.appex/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x97427d2c 5a86a88e 254e99c4 46286912 ... 86909fd5 ce7b62bc };
+    };
+    "PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata" =     {
+        hash2 = {length = 32, bytes = 0x8961d0a7 228f7a3e 1e7e1206 58c31753 ... 1ea4e8b2 3fea0c2c };
+    };
+    "PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json" =     {
+        hash2 = {length = 32, bytes = 0x8b270d0c be993120 6f22b5ab 24021d9b ... 40170221 055d8e7d };
+    };
+    "PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets" =     {
+        hash2 = {length = 32, bytes = 0x00471f2e e54f1a6f eaf6d8db 66015f71 ... 83f003d3 9655a11f };
+    };
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x42020748 4a4ddbb2 022906b6 f93f439a ... 5f253ce3 f63fcfe6 };
+    };
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0xddf4e685 cf2c3251 cf16841f 07c8ab3c ... ff3a8d15 38dabd23 };
+        optional = 1;
+    };
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x20e33092 e44694e6 2c46d033 25bcc332 ... 53a1e47c 99754fe3 };
+        optional = 1;
+    };
+    "PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xd07f0bfd 82d40f47 c957a6f1 21830e25 ... 2910b094 875ebe4b };
+    };
+    "PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision" =     {
+        hash2 = {length = 32, bytes = 0x2fc40c3e 857940c1 47dcfcb7 0b8751ae ... 03334991 42874d0b };
+    };
+    "PlugIns/SharXPacketTunnel.appex/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x10d145b6 664fcd74 0df774a6 68829496 ... bcdf04b1 00995911 };
+    };
+    "PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata" =     {
+        hash2 = {length = 32, bytes = 0x8961d0a7 228f7a3e 1e7e1206 58c31753 ... 1ea4e8b2 3fea0c2c };
+    };
+    "PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json" =     {
+        hash2 = {length = 32, bytes = 0xe42b392c e7d4ffb4 053760e8 76effd28 ... 2f97ff68 458a3713 };
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x42020748 4a4ddbb2 022906b6 f93f439a ... 5f253ce3 f63fcfe6 };
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0xddf4e685 cf2c3251 cf16841f 07c8ab3c ... ff3a8d15 38dabd23 };
+        optional = 1;
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x20e33092 e44694e6 2c46d033 25bcc332 ... 53a1e47c 99754fe3 };
+        optional = 1;
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel" =     {
+        hash2 = {length = 32, bytes = 0x43b1c282 f6e854ce 53eb78f3 d81401aa ... 730f0b7b fb7dc63a };
+    };
+    "PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xe87e50ba 0d37a3df df48cfb2 07e50dc2 ... cda568e5 88a2f3e4 };
+    };
+    "PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision" =     {
+        hash2 = {length = 32, bytes = 0xf0c187ec 55e7831b b61bfb12 96fae296 ... 6b6b1932 d7f9193a };
+    };
+    "SharXCore_SharXCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x42020748 4a4ddbb2 022906b6 f93f439a ... 5f253ce3 f63fcfe6 };
+    };
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0xddf4e685 cf2c3251 cf16841f 07c8ab3c ... ff3a8d15 38dabd23 };
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x20e33092 e44694e6 2c46d033 25bcc332 ... 53a1e47c 99754fe3 };
+        optional = 1;
+    };
+    "embedded.mobileprovision" =     {
+        hash2 = {length = 32, bytes = 0x00867b27 87dbbd22 625b6c3b ba64840c ... aebe50e7 6d27a0aa };
+    };
+    "en.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x663a4006 e3663c79 1bdef42a 5512cd12 ... 6e14f728 720385f3 };
+        optional = 1;
+    };
+    "ru.lproj/Localizable.strings" =     {
+        hash2 = {length = 32, bytes = 0x3fbedcbf 5b34e172 a49a27d4 5f12b00d ... 3e06af24 e7438bb7 };
+        optional = 1;
+    };
+}, AnyHashable("rules2"): {
+    ".*\\.dSYM($|/)" =     {
+        weight = 11;
+    };
+    "^(.*/)?\\.DS_Store$" =     {
+        omit = 1;
+        weight = 2000;
+    };
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^Info\\.plist$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^PkgInfo$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^embedded\\.provisionprofile$" =     {
+        weight = 20;
+    };
+    "^version\\.plist$" =     {
+        weight = 20;
+    };
+}, AnyHashable("files"): {
+    "AppIcon60x60@2x.png" = {length = 20, bytes = 0x29b644f18e74bce20a75097a17df23f6aa7d87aa};
+    "AppIcon76x76@2x~ipad.png" = {length = 20, bytes = 0x18454490a195576445a4b971c4ed70a57d8cc140};
+    "Assets.car" = {length = 20, bytes = 0x34d0fd94aeb0707bd4156db5673369b7722a29f3};
+    "Info.plist" = {length = 20, bytes = 0x4ae6aaef1c88b5de02ed36492b6905133bcf3750};
+    "Metadata.appintents/extract.actionsdata" = {length = 20, bytes = 0xe1135d450b2b2a1f32d5d126efb1a954e30640f4};
+    "Metadata.appintents/version.json" = {length = 20, bytes = 0x8c1695fdd8bb9afce0e68478a7b0acd98823a99a};
+    PkgInfo = {length = 20, bytes = 0x9f9eea0cfe2d65f2c3d6b092e375b40782d08f31};
+    "PlugIns/SharXConnectWidgets.appex/Info.plist" = {length = 20, bytes = 0xa75d5b28c99d2107c298d00c3c493411c9b8b477};
+    "PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata" = {length = 20, bytes = 0x4685c078f39fbdc6e81773dac5c940830864ac33};
+    "PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json" = {length = 20, bytes = 0x161a10af0af8471608855ad4851fc3584e4040c8};
+    "PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets" = {length = 20, bytes = 0x7673393b999c1e3b677ea2b89cc66eac7c2e4d52};
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist" = {length = 20, bytes = 0x63b51d90132b340295da48e112ede3d51a390f7f};
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x5a21601db7afeb42b432edc6e517684da4031116};
+        optional = 1;
+    };
+    "PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x530410d3d4cb16525f333451accff6717d423f68};
+        optional = 1;
+    };
+    "PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources" = {length = 20, bytes = 0x430fae96dde1e5e510f2161ee236378eb75d119e};
+    "PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision" = {length = 20, bytes = 0x3e11ddd4d90654319b41b4f5d1690058e4fadc3b};
+    "PlugIns/SharXPacketTunnel.appex/Info.plist" = {length = 20, bytes = 0xdaa68203b21793e2f50b8bec0e0d9e42d0468a47};
+    "PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata" = {length = 20, bytes = 0x4685c078f39fbdc6e81773dac5c940830864ac33};
+    "PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json" = {length = 20, bytes = 0x8c1695fdd8bb9afce0e68478a7b0acd98823a99a};
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist" = {length = 20, bytes = 0x63b51d90132b340295da48e112ede3d51a390f7f};
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x5a21601db7afeb42b432edc6e517684da4031116};
+        optional = 1;
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x530410d3d4cb16525f333451accff6717d423f68};
+        optional = 1;
+    };
+    "PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel" = {length = 20, bytes = 0x65d06364ce3d8bd23b27c7816367331296cdb4da};
+    "PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources" = {length = 20, bytes = 0x8bdf6358a7c60a3655a9f13dbdf4c1ad64dc0910};
+    "PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision" = {length = 20, bytes = 0xa55b9985540e6daf7f72303a6546cc77d0a012a6};
+    "SharXCore_SharXCore.bundle/Info.plist" = {length = 20, bytes = 0x63b51d90132b340295da48e112ede3d51a390f7f};
+    "SharXCore_SharXCore.bundle/en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x5a21601db7afeb42b432edc6e517684da4031116};
+        optional = 1;
+    };
+    "SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x530410d3d4cb16525f333451accff6717d423f68};
+        optional = 1;
+    };
+    "embedded.mobileprovision" = {length = 20, bytes = 0x66d24ee688231bcfb3104479a24a611863c0cb6d};
+    "en.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0xdc89f124bebe3ef0f52590855a40884995204359};
+        optional = 1;
+    };
+    "ru.lproj/Localizable.strings" =     {
+        hash = {length = 20, bytes = 0x85873048b61550e163b5253e569352051adbd351};
+        optional = 1;
+    };
+}, AnyHashable("rules"): {
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^version.plist$" = 1;
+}], enableSignatureValidation: true, logAspect: <DVTLogAspect:0x72fa71920:IDEDistributionPipeline:level=verbose(3):effective-level=verbose(3)>)'
+2026-04-21 09:26:59 +0000  Sending request C26450B5-EEF4-4F08-86AA-AA43C3F1CFA0 to <https://developerservices2.apple.com/services/v1/certificates> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 113;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = 18emi4i90vdan0earcomhpn92b50m85h7n6r5e9faqe59040ib24;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-HTTP-Method-Override" = GET;
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=Q3M9UTRJTA&filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"}
+2026-04-21 09:26:59 +0000  Received response for C26450B5-EEF4-4F08-86AA-AA43C3F1CFA0 @ <https://developerservices2.apple.com/services/v1/certificates>. Code = 0
+2026-04-21 09:26:59 +0000  Response payload: {
+  "data" : [ {
+    "type" : "certificates",
+    "id" : "6RD8Y6KSS9",
+    "attributes" : {
+      "requesterEmail" : "konstantinpicugin@gmail.com",
+      "serialNumber" : "414A2B5A1571925B690C952E8AA0A3BE",
+      "certificateContent" : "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",
+      "displayName" : "Konstantin Pichugin",
+      "requesterLastName" : "Pichugin",
+      "csrContent" : null,
+      "machineName" : null,
+      "platform" : null,
+      "requesterFirstName" : "Konstantin",
+      "machineId" : null,
+      "name" : "Apple Distribution: Konstantin Pichugin",
+      "responseId" : "11f9f8dd-76a7-4de1-aed6-df23b05f6050",
+      "expirationDate" : "2027-04-20T14:30:45.000+00:00",
+      "certificateType" : "DISTRIBUTION_MANAGED"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/certificates/6RD8Y6KSS9"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/certificates?filter%5BserialNumber%5D=414A2B5A1571925B690C952E8AA0A3BE&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+2026-04-21 09:26:59 +0000  Sending request 495BFAB7-D63B-4C1F-B666-50AD4AAC5C50 to <https://developerservices3.apple.com/services/v1/batch> for session <DVTServicesAccountBasedSession: 0x72fa71680; account='<DVTAppleIDBasedDeveloperAccount: 0x7343e7500; username='konstantinpicugin@gmail.com'>'>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    "Content-Length" = 488;
+    "Content-Type" = "application/vnd.api+json";
+    DSESSIONID = 18emi4i90vdan0earcomhpn92b50m85h7n6r5e9faqe59040ib24;
+    "User-Agent" = Xcode;
+    "X-Apple-App-Info" = "com.apple.gs.xcode.auth";
+    "X-Apple-GS-Token" = "AAAABLwIAAAAAGnZI1MRDWdzLnhjb2RlLmF1dGi9AJ+2M6ceUvYkmknitrdlEEAeoVqmSJpOZ608GJCIAujGGXOFQp2sIkIOGWCTBiuCmdCbvkXv1MeLvkTFrKJVXic5rIfzvs1kPr2WRS8AQcBehcKwQqHth7z7wYMbZw7B15TNLmU2S4iv5Cuwia50x3nVgNav";
+    "X-Apple-I-Identity-Id" = "001828-08-c0eb8f22-979b-498b-bbd5-e70bc5d15248";
+    "X-MMe-Client-Info" = "<Mac16,12> <macOS;26.4.1;25E253> <com.apple.AuthKit/1 (com.apple.dt.Xcode/24909.0.3)>";
+    "X-Mme-Device-Id" = "CCC0531A-FA89-51FF-A6EE-0685C8CE6B9E";
+    "X-Xcode-Version" = "26.4.1 (17E202)";
+}
+
+Payload:
+{"data":{"type":"batch","attributes":{"resourceList":[{"data":{"relationships":{"certificate":{"data":{"id":"6RD8Y6KSS9","type":"certificates"}},"bundleId":{"data":{"id":"V26WFRLM7J","type":"bundleIds"}}},"type":"codeSignatures","attributes":{"name":"0","digestHash":"06A8CDAA0E859C69991C1763E66876C5E06773B4970B39671BC990587A55B572","cdHashSha256":"06A8CDAA0E859C69991C1763E66876C5E06773B4970B39671BC990587A55B572","teamId":"Q3M9UTRJTA"}}}],"teamId":"Q3M9UTRJTA","resourceVersion":"1"}}}
+2026-04-21 09:27:00 +0000  Received response for 495BFAB7-D63B-4C1F-B666-50AD4AAC5C50 @ <https://developerservices3.apple.com/services/v1/batch>. Code = 0
+2026-04-21 09:27:00 +0000  Response payload: {
+  "data" : {
+    "type" : "batch",
+    "id" : "92ecc41b-a610-4d42-87db-72c8dfbbf866",
+    "attributes" : {
+      "responseId" : "92ecc41b-a610-4d42-87db-72c8dfbbf866",
+      "resourceList" : [ {
+        "type" : "codeSignatures",
+        "id" : "8a696e47-ef82-4420-80d2-a6540d63193e",
+        "attributes" : {
+          "digestHash" : "06A8CDAA0E859C69991C1763E66876C5E06773B4970B39671BC990587A55B572",
+          "cdHashSha256" : "06A8CDAA0E859C69991C1763E66876C5E06773B4970B39671BC990587A55B572",
+          "signature" : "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",
+          "name" : "0",
+          "responseId" : "92ecc41b-a610-4d42-87db-72c8dfbbf866",
+          "cmsSignature" : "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",
+          "timestamp" : false
+        },
+        "relationships" : {
+          "bundleId" : {
+            "data" : {
+              "type" : "bundleIds",
+              "id" : "V26WFRLM7J"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/8a696e47-ef82-4420-80d2-a6540d63193e/relationships/bundleId"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/8a696e47-ef82-4420-80d2-a6540d63193e/bundleId"
+              }
+            }
+          },
+          "certificate" : {
+            "data" : {
+              "type" : "certificates",
+              "id" : "6RD8Y6KSS9"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/8a696e47-ef82-4420-80d2-a6540d63193e/relationships/certificate"
+              },
+              "related" : {
+                "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/8a696e47-ef82-4420-80d2-a6540d63193e/certificate"
+              }
+            }
+          }
+        },
+        "links" : {
+          "self" : {
+            "href" : "https://developerservices3.apple.com:443/services/v1/codeSignatures/8a696e47-ef82-4420-80d2-a6540d63193e"
+          }
+        }
+      } ],
+      "resourceVersion" : "1"
+    },
+    "links" : {
+      "self" : "https://developerservices3.apple.com:443/services/v1/batch/92ecc41b-a610-4d42-87db-72c8dfbbf866"
+    }
+  },
+  "links" : {
+    "self" : "https://developerservices3.apple.com:443/services/v1/batch"
+  }
+}
+
+2026-04-21 09:27:00 +0000  Remote signature for /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app (arch: arm64) is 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
+2026-04-21 09:27:00 +0000  invoking codesign: <NSConcreteTask: 0x745c70be0; launchPath='/usr/bin/codesign', arguments='(
+    "-e",
+    "--edit-cms",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/cms~~~NbQf5I",
+    "/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app"
+)'>
+2026-04-21 09:27:00 +0000  codesign output: 
+2026-04-21 09:27:00 +0000  Processing step: IDEDistributionZipODRItemStep
+2026-04-21 09:27:00 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-21 09:27:00 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-21 09:27:00 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-21 09:27:00 +0000  Processing step: IDEDistributionCreateIPAStep
+2026-04-21 09:27:00 +0000  Running /usr/bin/ditto '-V' '-c' '-k' '--norsrc' '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root' '/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Packages/SharXConnect.ipa'
+2026-04-21 09:27:00 +0000  >>> Copying /var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root 
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/_CodeSignature/CodeResources ... 
+2026-04-21 09:27:00 +0000  11225 bytes for ./Payload/SharXConnect.app/_CodeSignature/CodeResources
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  700 bytes for ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  834 bytes for ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:27:00 +0000  684 bytes for ./Payload/SharXConnect.app/SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/en.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  30418 bytes for ./Payload/SharXConnect.app/en.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/Metadata.appintents/version.json ... 
+2026-04-21 09:27:00 +0000  52 bytes for ./Payload/SharXConnect.app/Metadata.appintents/version.json
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:27:00 +0000  2028 bytes for ./Payload/SharXConnect.app/Metadata.appintents/extract.actionsdata
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources ... 
+2026-04-21 09:27:00 +0000  3624 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/_CodeSignature/CodeResources
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  700 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  834 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:27:00 +0000  684 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json ... 
+2026-04-21 09:27:00 +0000  52 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Metadata.appintents/version.json
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:27:00 +0000  2028 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Metadata.appintents/extract.actionsdata
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision ... 
+2026-04-21 09:27:00 +0000  13627 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/embedded.mobileprovision
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets ... 
+2026-04-21 09:27:00 +0000  693184 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/SharXConnectWidgets
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Info.plist ... 
+2026-04-21 09:27:00 +0000  1048 bytes for ./Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex/Info.plist
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources ... 
+2026-04-21 09:27:00 +0000  3624 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/_CodeSignature/CodeResources
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  700 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/en.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  834 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/ru.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist ... 
+2026-04-21 09:27:00 +0000  684 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXCore_SharXCore.bundle/Info.plist
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json ... 
+2026-04-21 09:27:00 +0000  52 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Metadata.appintents/version.json
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata ... 
+2026-04-21 09:27:00 +0000  2028 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Metadata.appintents/extract.actionsdata
+copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel ... 
+2026-04-21 09:27:00 +0000  30159984 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/SharXPacketTunnel
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision ... 
+2026-04-21 09:27:00 +0000  13479 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/embedded.mobileprovision
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Info.plist ... 
+2026-04-21 09:27:00 +0000  1021 bytes for ./Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex/Info.plist
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/AppIcon60x60@2x.png ... 
+2026-04-21 09:27:00 +0000  18096 bytes for ./Payload/SharXConnect.app/AppIcon60x60@2x.png
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/Assets.car ... 
+2026-04-21 09:27:00 +0000  3478552 bytes for ./Payload/SharXConnect.app/Assets.car
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/AppIcon76x76@2x~ipad.png ... 
+2026-04-21 09:27:00 +0000  26105 bytes for ./Payload/SharXConnect.app/AppIcon76x76@2x~ipad.png
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/ru.lproj/Localizable.strings ... 
+2026-04-21 09:27:00 +0000  39729 bytes for ./Payload/SharXConnect.app/ru.lproj/Localizable.strings
+2026-04-21 09:27:00 +0000  copying file ./Payload/SharXConnect.app/SharXConnect ... 
+2026-04-21 09:27:01 +0000  1848096 bytes for ./Payload/SharXConnect.app/SharXConnect
+2026-04-21 09:27:01 +0000  copying file ./Payload/SharXConnect.app/embedded.mobileprovision ... 
+2026-04-21 09:27:01 +0000  13495 bytes for ./Payload/SharXConnect.app/embedded.mobileprovision
+2026-04-21 09:27:01 +0000  copying file ./Payload/SharXConnect.app/Info.plist ... 
+2026-04-21 09:27:01 +0000  2091 bytes for ./Payload/SharXConnect.app/Info.plist
+2026-04-21 09:27:01 +0000  copying file ./Payload/SharXConnect.app/PkgInfo ... 
+2026-04-21 09:27:01 +0000  8 bytes for ./Payload/SharXConnect.app/PkgInfo
+2026-04-21 09:27:01 +0000  /usr/bin/ditto exited with 0
+2026-04-21 09:27:01 +0000  Processing step: IDEDistributionAppStoreInformationStep
+2026-04-21 09:27:01 +0000  Skipping step: IDEDistributionAppStoreInformationStep because it said so
+2026-04-21 09:27:01 +0000  Processing step: IDEDistributionGenerateProcessedDistributionItems
+2026-04-21 09:27:01 +0000  IDEDistributionItem init <DVTFilePath:0x74eed7100:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXConnectWidgets.appex'>
+2026-04-21 09:27:01 +0000  IDEDistributionItem init <DVTFilePath:0x74eed6220:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app/PlugIns/SharXPacketTunnel.appex'>
+2026-04-21 09:27:01 +0000  IDEDistributionItem init <DVTFilePath:0x74de54c40:'/var/folders/7h/wc2mfs4d7sqbnfmx41mzbqr80000gp/T/XcodeDistPipeline.~~~buzNIH/Root/Payload/SharXConnect.app'>
+2026-04-21 09:27:01 +0000  Processing step: IDEDistributionCreateManifestStep

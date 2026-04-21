@@ -29,13 +29,20 @@ public enum ProxyTCPProbeEndpoint: Sendable {
         let proto = (o["protocol"] as? String)?.lowercased() ?? ""
         switch proto {
         case "vless":
-            guard let settings = o["settings"] as? [String: Any],
-                  let vnext = settings["vnext"] as? [[String: Any]],
-                  let first = vnext.first,
-                  let address = first["address"] as? String,
-                  let port = first["port"] as? Int
-            else { return nil }
-            return (address, UInt16(clamping: port))
+            guard let settings = o["settings"] as? [String: Any] else { return nil }
+            // Canonical Xray format: settings.vnext[0]
+            if let vnext = settings["vnext"] as? [[String: Any]],
+               let first = vnext.first,
+               let address = first["address"] as? String,
+               let port = first["port"] as? Int {
+                return (address, UInt16(clamping: port))
+            }
+            // Flat panel format (3x-ui / marzban): settings.address + settings.port
+            if let address = settings["address"] as? String,
+               let port = intFromAny(settings["port"]) {
+                return (address, UInt16(clamping: port))
+            }
+            return nil
         case "trojan":
             return trojanProbeEndpoint(settings: o["settings"] as? [String: Any])
         case "vmess", "shadowsocks":

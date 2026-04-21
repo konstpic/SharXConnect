@@ -17,12 +17,54 @@ enum OutboundJSONToXray: Sendable {
             }
         }
 
+        if tag == "vless" || tag == "vmess" {
+            if let normalized = normalizeVlessVmessSettings(raw) {
+                return withProxyTag(normalized)
+            }
+        }
+
         // Остальные протоколы: если есть xray-стиль `protocol` + `settings`, передаём как есть.
         if raw["protocol"] != nil, raw["settings"] != nil {
             return withProxyTag(raw)
         }
 
         throw OutboundJSONToXrayError.unsupportedShape(tag: tag)
+    }
+
+    /// Панели (3x-ui, marzban) экспортируют vless/vmess с плоскими `settings.address/port/id` вместо
+    /// канонического Xray `settings.vnext[0]`. LibXray понимает только vnext — нормализуем.
+    private static func normalizeVlessVmessSettings(_ raw: [String: Any]) -> [String: Any]? {
+        guard let settings = raw["settings"] as? [String: Any] else { return nil }
+
+        // Already canonical — has vnext.
+        if settings["vnext"] != nil { return raw }
+
+        guard let address = settings["address"] as? String, !address.isEmpty,
+              let port = intFromAny(settings["port"]), port > 0, port <= 65535
+        else { return nil }
+
+        let proto = ((raw["protocol"] as? String) ?? "").lowercased()
+
+        var user: [String: Any] = [:]
+        if let id = settings["id"] as? String { user["id"] = id }
+        if proto == "vless" {
+            user["encryption"] = (settings["encryption"] as? String) ?? "none"
+            if let flow = settings["flow"] as? String, !flow.isEmpty { user["flow"] = flow }
+        } else {
+            // vmess: alterId
+            user["alterId"] = settings["alterId"] ?? settings["aid"] ?? 0
+            if let security = settings["security"] as? String { user["security"] = security }
+        }
+
+        var normalized = raw
+        normalized["settings"] = [
+            "vnext": [[
+                "address": address,
+                "port": port,
+                "users": [user],
+            ] as [String: Any]],
+        ]
+        return normalized
     }
 
     private static func withProxyTag(_ o: [String: Any]) -> [String: Any] {
