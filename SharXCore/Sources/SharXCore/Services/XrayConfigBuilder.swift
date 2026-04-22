@@ -8,7 +8,8 @@ public enum XrayConfigBuilder: Sendable {
         nodes: [ProxyNode],
         selectedIndex: Int,
         routingProfile: RoutingProfile? = nil,
-        tlsFragment: TunnelTLSFragmentSettings? = nil
+        tlsFragment: TunnelTLSFragmentSettings? = nil,
+        logLevel: XrayLogLevelPreference = .default
     ) throws -> Data {
         guard selectedIndex >= 0, selectedIndex < nodes.count else {
             throw XrayConfigError.invalidSelection
@@ -38,9 +39,11 @@ public enum XrayConfigBuilder: Sendable {
         // приложение могло отобразить последние записи в разделе «Логи и
         // статистика». access-лог намеренно оставляем `"none"` — при
         // обычной работе туннеля он разрастается быстрее всего и полезен
-        // только для узкой диагностики.
-        var logSection: [String: Any] = ["loglevel": "warning"]
-        if let errorURL = AppGroupPaths.xrayErrorLogURL {
+        // только для узкой диагностики. При `loglevel: none` ядро само
+        // подменяет тип лога на `LogType_None` (infra/conf/log.go), поэтому
+        // путь к файлу передавать бессмысленно — просто не задаём его.
+        var logSection: [String: Any] = ["loglevel": logLevel.rawValue]
+        if logLevel.writesErrorLogFile, let errorURL = AppGroupPaths.xrayErrorLogURL {
             logSection["error"] = errorURL.path
         }
         logSection["access"] = "none"

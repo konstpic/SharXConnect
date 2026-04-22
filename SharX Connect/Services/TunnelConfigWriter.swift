@@ -17,11 +17,13 @@ enum TunnelConfigWriter {
         }
         let routing = RoutingProfileStore.load()
         let frag = TunnelTLSFragmentSettings.load()
+        let logLevel = XrayLogLevelPreference.load()
         let data = try XrayConfigBuilder.buildJSON(
             nodes: nodes,
             selectedIndex: entity.selectedNodeIndex,
             routingProfile: routing,
-            tlsFragment: frag.enabled ? frag : nil
+            tlsFragment: frag.enabled ? frag : nil,
+            logLevel: logLevel
         )
         try data.write(to: url, options: [.atomic])
     }

@@ -236,6 +236,22 @@ struct SettingsView: View {
                     }
 
                     SharXSettingsCard(title: nil) {
+                        VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm + 2) {
+                            settingsCardSectionTitle("settings.links.section")
+                            VStack(alignment: .leading, spacing: 10) {
+                                Link(destination: SettingsSharXConnectLinks.websiteURL) {
+                                    Label("settings.links.website", systemImage: "globe")
+                                        .font(.subheadline.weight(.semibold))
+                                }
+                                Link(destination: SettingsSharXConnectLinks.telegramURL) {
+                                    Label("settings.links.telegram", systemImage: "paperplane.fill")
+                                        .font(.subheadline.weight(.semibold))
+                                }
+                            }
+                        }
+                    }
+
+                    SharXSettingsCard(title: nil) {
                         VStack(alignment: .leading, spacing: 0) {
                             NavigationLink {
                                 SettingsTermsOfUseView()
@@ -377,4 +393,9 @@ struct SettingsView: View {
             activeRoutingName = nil
         }
     }
+}
+
+private enum SettingsSharXConnectLinks {
+    static let websiteURL = URL(string: "https://sharxconnect.app/")!
+    static let telegramURL = URL(string: "https://t.me/sharxconnects")!
 }

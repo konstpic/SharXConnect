@@ -7,10 +7,36 @@ import UIKit
 struct SettingsLogsAndStatsView: View {
     @Environment(VPNManager.self) private var vpn
     @Environment(TunnelActivityLog.self) private var activityLog
+    // Строку выбранного уровня читают сразу два места: `Picker` (через
+    // `$xrayLogLevelRaw`) и `TunnelConfigWriter` при следующей сборке
+    // конфига. @AppStorage в App Group shared defaults даёт атомарную
+    // видимость из packet tunnel extension без дополнительного IPC.
+    @AppStorage(XrayLogLevelPreference.appStorageKey, store: AppGroupPaths.sharedDefaults)
+    private var xrayLogLevelRaw: String = XrayLogLevelPreference.default.rawValue
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: SharXTheme.Spacing.lg) {
+                SharXSettingsCard(title: String(localized: "logs.section_level")) {
+                    VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm + 2) {
+                        Picker(selection: $xrayLogLevelRaw) {
+                            ForEach(XrayLogLevelPreference.allCases, id: \.rawValue) { level in
+                                Text(String(localized: String.LocalizationValue(level.titleKey)))
+                                    .tag(level.rawValue)
+                            }
+                        } label: {
+                            Text("logs.level.picker_label")
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+
+                        Text("logs.level.footnote")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
                 SharXSettingsCard(title: String(localized: "logs.section_stats")) {
                     VStack(alignment: .leading, spacing: SharXTheme.Spacing.sm) {
                         statRow(title: String(localized: "logs.stat.state"), value: vpn.statusLabel)
