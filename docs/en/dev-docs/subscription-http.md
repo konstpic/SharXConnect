@@ -54,6 +54,24 @@ The client reads response headers **case-insensitively** and collects values for
 
 Priority: if the same key appears in both the HTTP header and a body directive, the **HTTP header wins** (`SubscriptionRefreshService.refresh` performs `merged = body.merging(headers) { $1 }`). Rationale: the header reflects server state more reliably than a cached / templated body.
 
+### Panel → client: UI theme (`sharx-color-scheme`, `sharx-accent-palette`)
+
+The panel can push **appearance** and **accent palette** into the app on each successful subscription refresh:
+
+- As **response headers** (names case-insensitive): `sharx-color-scheme`, `sharx-accent-palette`.
+- Or as leading **body directives**: `#sharx-color-scheme: …` / `#sharx-accent-palette: …` (same rules as other `#key: value` lines — see [subscription-body-and-routing.md](subscription-body-and-routing.md)).
+
+Allowed values (lowercase; matching is case-insensitive):
+
+- `sharx-color-scheme`: `automatic`, `light`, `dark`.
+- `sharx-accent-palette`: `system`, `aurora`, `midnight`, `sakura`, `sunset`, `graphite`, `matrix`, `crimson`.
+
+They are written to `UserDefaults.standard` under `sharxColorSchemePreference` and `sharxAccentPalette` (the same keys as `@AppStorage` in `Theme.swift`), so the UI updates on next render. **Invalid values are ignored.** If a key is **absent**, the client **does not** reset that setting (previous user or panel value stays).
+
+For **inline** subscriptions (paste / share-body without `http`), leading `#sharx-…` lines are also parsed and applied.
+
+Implementation: `SubscriptionPanelThemeDirectives.applyFromMergedDirectives`.
+
 ---
 
 ## Common errors

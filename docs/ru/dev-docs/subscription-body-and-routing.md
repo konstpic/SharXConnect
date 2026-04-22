@@ -30,6 +30,8 @@
 
 Оба способа равноправны, но **HTTP-заголовок побеждает** body-директиву при совпадении ключа (`SubscriptionRefreshService.refresh` делает `merged = body.merging(headers) { $1 }`). Это потому, что на заголовок труднее повлиять через CDN-кэш / шаблоны на панели — он чётче отражает состояние сервера.
 
+**Панель → клиент, тема оформления:** панель может прислать `sharx-color-scheme` и `sharx-accent-palette` в **ответе** (HTTP-заголовки или ведущие строки `#…` в теле). Клиент записывает их в ключи `UserDefaults`, которые использует `Theme.swift`. Список допустимых значений — [subscription-http.md](subscription-http.md), раздел «Панель → клиент: тема интерфейса».
+
 Реестр поддерживаемых ключей живёт в `SubscriptionBodyDirectives.knownKeys` (lowercase):
 
 | Ключ | Тип значения | Что делает | Куда попадает |
@@ -43,6 +45,8 @@
 | `routing-enable` | bool (распространённый в панелях формат) | Панель может **выключить** app-side routing для подписки (`false` / `0` / `no` / `off` / любой не-true token). Если `true` — routing включён. Если ключ не пришёл — значение `nil` (приложение использует свой глобальный флаг). | `SubscriptionEntity.panelRoutingEnabled` + `RoutingProfileStore.setRoutingEnabled` |
 | `routing` | Импорт routing (см. ниже) | Импорт `RoutingProfile` из ответа подписки: парсер `RoutingSubscriptionAnnouncementParser`, декодирование `RoutingAnnounceDecoder`. При успешном разборе **перекрывает** ссылки в теле plaintext и вложенный routing в JSON. | `RoutingProfileStore.upsert` (+ активация профиля и routing при режиме `onadd`) |
 | `hide-source-url` | bool (распространённый в панелях формат) | `true` → на экране «Настройки подписки» **не показывать** секцию с URL источника. Пользователь не увидит и не скопирует URL. Удалить подписку целиком всё ещё можно. Если ключ не пришёл — значение сохраняется прежним (не сбрасывается на refresh). | `SubscriptionEntity.hideSourceURL` |
+| `sharx-color-scheme` | токен | Панель задаёт тему приложения: `automatic`, `light`, `dark`. Неверный токен игнорируется; нет ключа — настройка не меняется. | `UserDefaults` `sharxColorSchemePreference` |
+| `sharx-accent-palette` | токен | Панель задаёт палитру: `system`, `aurora`, `midnight`, `sakura`, `sunset`, `graphite`, `matrix`, `crimson`. Неверный токен игнорируется; нет ключа — не меняется. | `UserDefaults` `sharxAccentPalette` |
 
 ### Заголовок / директива `routing`
 
@@ -77,6 +81,8 @@
 #announce: base64:0J3QsCDQvdC10LTQtdC70Y8g0YLQtdGF0YDQsNCx0L7RgtGL
 #routing-enable: true
 #hide-source-url: true
+#sharx-color-scheme: dark
+#sharx-accent-palette: aurora
 vless://uuid@example.com:443?security=reality&type=tcp#de-node
 vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 ```
@@ -94,6 +100,8 @@ profile-web-page-url: https://panel.example.com/cabinet
 announce: base64:0J3QsCDQvdC10LTQtdC70Y8g0YLQtdGF0YDQsNCx0L7RgtGL
 routing-enable: true
 hide-source-url: true
+sharx-color-scheme: dark
+sharx-accent-palette: aurora
 
 vless://uuid@example.com:443?security=reality&type=tcp#de-node
 vless://uuid@example.com:443?security=reality&type=tcp#nl-node
@@ -101,7 +109,7 @@ vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 
 ### Имена заголовков и совместимость
 
-Набор имён, разделители (`key: value` или `key value` с одним пробелом) и семантика bool совпадают с тем, что обычно шлют **панели подписок**. Ключ `hide-source-url` **специфичен для SharX Connect**; панель может отдавать его вместе с остальными: клиенты без поддержки ключа его игнорируют.
+Набор имён, разделители (`key: value` или `key value` с одним пробелом) и семантика bool совпадают с тем, что обычно шлют **панели подписок**. Ключи `hide-source-url`, `sharx-color-scheme` и `sharx-accent-palette` **специфичны для SharX Connect**; панель может отдавать их вместе с остальными: клиенты без поддержки игнорируют неизвестные ключи.
 
 ---
 

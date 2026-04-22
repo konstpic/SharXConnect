@@ -30,6 +30,8 @@ The client reads the same set of `key: value` pairs from two places:
 
 Both paths are accepted, but **the HTTP header wins** over a body directive when the same key is present in both places (`SubscriptionRefreshService.refresh` does `merged = body.merging(headers) { $1 }`). Reason: the header is harder to stale via CDN caches or panel templates and reflects server state more faithfully.
 
+**Panel → client UI theme:** the panel can send `sharx-color-scheme` and `sharx-accent-palette` in the **response** (HTTP headers or leading `#…` lines). The client writes them to `UserDefaults` keys used by `Theme.swift`. Details and allowed tokens — [subscription-http.md](subscription-http.md) (section *Panel → client: UI theme*).
+
 The authoritative registry of keys lives in `SubscriptionBodyDirectives.knownKeys` (all lowercase):
 
 | Key | Value type | Effect | Storage |
@@ -43,6 +45,8 @@ The authoritative registry of keys lives in `SubscriptionBodyDirectives.knownKey
 | `routing-enable` | bool (common panel style) | The panel can **disable** app-side routing for this subscription (`false` / `0` / `no` / `off` / any non-true token). `true` enables it. Missing key → `nil` (the app uses its global flag). | `SubscriptionEntity.panelRoutingEnabled` + `RoutingProfileStore.setRoutingEnabled` |
 | `routing` | Routing import (see below) | Imports a `RoutingProfile` from the subscription response. Parsed by `RoutingSubscriptionAnnouncementParser`; decoded with `RoutingAnnounceDecoder`. **Overrides** plaintext body links and embedded JSON routing when the header / leading `#routing` decodes successfully. | `RoutingProfileStore.upsert` (+ active routing when mode is `onadd`) |
 | `hide-source-url` | bool (common panel style) | `true` → the "Subscription settings" screen **hides** the source-URL section. The user cannot see or copy the URL. Deleting the whole subscription is still available. Missing key → value is preserved (a refresh without the directive does not reset a previously hidden URL). | `SubscriptionEntity.hideSourceURL` |
+| `sharx-color-scheme` | token | Panel sets app appearance: `automatic`, `light`, `dark`. Invalid token ignored; missing key → no change. | `UserDefaults` `sharxColorSchemePreference` |
+| `sharx-accent-palette` | token | Panel sets accent palette: `system`, `aurora`, `midnight`, `sakura`, `sunset`, `graphite`, `matrix`, `crimson`. Invalid token ignored; missing key → no change. | `UserDefaults` `sharxAccentPalette` |
 
 ### `routing` header / `#routing`
 
@@ -77,6 +81,8 @@ Anywhere in the subscription body (including after node lines), a line or substr
 #announce: base64:SGVsbG8sIHRoaXMgaXMgYW4gYW5ub3VuY2VtZW50
 #routing-enable: true
 #hide-source-url: true
+#sharx-color-scheme: dark
+#sharx-accent-palette: aurora
 vless://uuid@example.com:443?security=reality&type=tcp#de-node
 vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 ```
@@ -94,6 +100,8 @@ profile-web-page-url: https://panel.example.com/cabinet
 announce: base64:SGVsbG8sIHRoaXMgaXMgYW4gYW5ub3VuY2VtZW50
 routing-enable: true
 hide-source-url: true
+sharx-color-scheme: dark
+sharx-accent-palette: aurora
 
 vless://uuid@example.com:443?security=reality&type=tcp#de-node
 vless://uuid@example.com:443?security=reality&type=tcp#nl-node
@@ -101,7 +109,7 @@ vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 
 ### Header naming compatibility
 
-Key names, separators (`key: value` or `key value` with a single space) and the boolean rules above match what many **subscription panels** already emit. The `hide-source-url` key is **SharX Connect–specific** but uses the same naming style; a panel can send it to all clients, and those that do not support it will ignore the key.
+Key names, separators (`key: value` or `key value` with a single space) and the boolean rules above match what many **subscription panels** already emit. The `hide-source-url`, `sharx-color-scheme`, and `sharx-accent-palette` keys are **SharX Connect–specific** but use the same naming style; a panel can send them to all clients, and those that do not support them will ignore the keys.
 
 ---
 

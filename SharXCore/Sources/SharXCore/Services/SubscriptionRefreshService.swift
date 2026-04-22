@@ -70,6 +70,10 @@ public final class SubscriptionRefreshService {
            let inlineNodes = try? SubscriptionParser.parse(plaintext: rawSource),
            !inlineNodes.isEmpty
         {
+            let normalizedInline = SubscriptionParser.normalizedPlaintext(rawSource)
+            let inlineDirectives = SubscriptionBodyDirectives.parse(from: normalizedInline)
+            SubscriptionPanelThemeDirectives.applyFromMergedDirectives(inlineDirectives)
+
             entity.nodes = inlineNodes
             entity.lastFetched = Date()
             if entity.selectedNodeIndex >= inlineNodes.count {
@@ -240,5 +244,6 @@ public final class SubscriptionRefreshService {
         if let hide = SubscriptionBodyDirectives.parseBool(merged["hide-source-url"]) {
             entity.hideSourceURL = hide
         }
+        SubscriptionPanelThemeDirectives.applyFromMergedDirectives(merged)
     }
 }

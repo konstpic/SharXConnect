@@ -28,6 +28,9 @@ public enum SubscriptionBodyDirectives: Sendable {
         "announce",
         "routing-enable",
         "hide-source-url",
+        // SharX: панель задаёт оформление клиента (см. `SubscriptionPanelThemeDirectives`).
+        "sharx-color-scheme",
+        "sharx-accent-palette",
         // Happ / Incy: raw Base64 or `*://routing/{add|onadd}/<base64>` (see `RoutingSubscriptionAnnouncementParser`).
         "routing",
     ]

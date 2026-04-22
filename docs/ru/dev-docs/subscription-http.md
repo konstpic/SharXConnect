@@ -54,6 +54,24 @@
 
 Приоритет: если один и тот же ключ пришёл и в HTTP-заголовке, и в body-директиве — **побеждает HTTP-заголовок** (он более авторитетный для клиента; `SubscriptionRefreshService.refresh` делает `merged = body.merging(headers) { $1 }`).
 
+### Панель → клиент: тема интерфейса (`sharx-color-scheme`, `sharx-accent-palette`)
+
+Панель может передать в приложение **светлую/тёмную схему** и **акцентную палитру** при каждом успешном обновлении подписки:
+
+- В **заголовках ответа** (имена регистронезависимы): `sharx-color-scheme`, `sharx-accent-palette`.
+- Либо в **начале тела** как директивы: `#sharx-color-scheme: …` / `#sharx-accent-palette: …` (те же правила, что у остальных `#key: value` — см. [subscription-body-and-routing.md](subscription-body-and-routing.md)).
+
+Допустимые значения (в нижнем регистре; сравнение без учёта регистра):
+
+- `sharx-color-scheme`: `automatic`, `light`, `dark`.
+- `sharx-accent-palette`: `system`, `aurora`, `midnight`, `sakura`, `sunset`, `graphite`, `matrix`, `crimson`.
+
+Они записываются в `UserDefaults.standard` под ключами `sharxColorSchemePreference` и `sharxAccentPalette` (как `@AppStorage` в `Theme.swift`), интерфейс подхватывает при следующем отображении. **Невалидное значение игнорируется.** Если ключа **нет**, клиент **не сбрасывает** эту настройку (остаётся прежний выбор пользователя или прошлое значение с панели).
+
+Для **inline**-подписки (вставка share-body без `http`) ведущие строки `#sharx-…` тоже разбираются и применяются.
+
+Реализация: `SubscriptionPanelThemeDirectives.applyFromMergedDirectives`.
+
 ---
 
 ## Типичные ошибки
