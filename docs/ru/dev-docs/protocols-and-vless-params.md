@@ -41,7 +41,7 @@
 | `pbk`, `sid`, `spx` | Для `reality`: `publicKey`, `shortId`, `spiderX` (по умолчанию `spx` = `/`) |
 | `flow` | Поле `flow` пользователя VLESS (если непусто) |
 
-UUID — компонент `user` URL; шифрование пользователя VLESS: `none`.
+UUID — компонент `user` URL; поле пользователя VLESS, где задаётся метод, в клиенте всегда `none`.
 
 Для `type=xhttp` используются `path`, `host`, при необходимости `mode` и `extra` (как в share-ссылках XHTTP).
 
@@ -67,6 +67,5 @@ UUID — компонент `user` URL; шифрование пользоват�
 ## См. также
 
 - [Тело подписки](subscription-body-and-routing.md)
-- [Архитектура](architecture.md)
 
 [English version](../../en/dev-docs/protocols-and-vless-params.md)

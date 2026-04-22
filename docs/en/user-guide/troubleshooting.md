@@ -10,7 +10,7 @@
 
 - Check VPN permission and the profile under **Settings → VPN**.
 - Make sure the node uses a **supported protocol** (see [protocols](../dev-docs/protocols-and-vless-params.md)); after changing LibXray/Xray, some outbounds may require rebuilding the bundled core.
-- If App Group identifiers changed in the project, reinstall the app and extension per `AppGroupError` guidance in [architecture](../dev-docs/architecture.md).
+- If App Group identifiers changed in the Xcode project, reinstall the app and tunnel extension so Keychain and shared storage match the new group (see any `AppGroupError` hint in the client).
 
 ## Routing / DNS oddities
 

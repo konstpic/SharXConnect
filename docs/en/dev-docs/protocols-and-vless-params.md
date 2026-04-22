@@ -41,7 +41,7 @@ From `vless://uuid@host:port?...#displayName`:
 | `pbk`, `sid`, `spx` | Reality `publicKey`, `shortId`, `spiderX` (`spx` default `/`) |
 | `flow` | VLESS user `flow` when non-empty |
 
-UUID comes from the URL user component; VLESS user `encryption` is forced to `none`.
+UUID comes from the URL user component; the VLESS user field that would hold a cipher id is always `none` in this client.
 
 For `type=xhttp`, `path`, `host`, optional `mode`, and `extra` (URL-encoded JSON) follow common XHTTP link conventions.
 
@@ -67,6 +67,5 @@ See [routing-profile-schema.md](routing-profile-schema.md) for profile fields.
 ## See also
 
 - [Subscription body](subscription-body-and-routing.md)
-- [Architecture](architecture.md)
 
 [Версия на русском](../../ru/dev-docs/protocols-and-vless-params.md)

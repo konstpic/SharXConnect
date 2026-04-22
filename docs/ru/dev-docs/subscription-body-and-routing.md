@@ -2,7 +2,7 @@
 
 ## Парсинг списка узлов
 
-`SubscriptionParser.parse` принимает **plaintext** после HTTP. Приложение ожидает тело подписки в открытом виде (TLS защищает канал); отдельного слоя шифрования ответа у клиента больше нет.
+`SubscriptionParser.parse` принимает **plaintext** после HTTP. Приложение ожидает тело подписки в открытом виде (TLS защищает канал); отдельной обфускации поверх TLS на стороне клиента нет.
 
 Поддерживается:
 
@@ -35,18 +35,18 @@
 | Ключ | Тип значения | Что делает | Куда попадает |
 |------|--------------|------------|---------------|
 | `profile-title` | `string` или `base64:<utf8>` | Переопределяет имя подписки в UI (карточка, экран настроек). Если пусто/не прислано — используется локальное имя, введённое пользователем. | `SubscriptionEntity.remoteDisplayName` |
-| `subscription-userinfo` | сырая Happ-строка (`upload=…; download=…; total=…; expire=…`) | Сохраняется как есть для отображения трафика и срока. Парсится на стороне UI. | `SubscriptionEntity.subscriptionUserInfoRaw` |
+| `subscription-userinfo` | сырая строка значения (формат: `upload=…; download=…; total=…; expire=…`) | Сохраняется как есть для отображения трафика и срока. Парсится на стороне UI. | `SubscriptionEntity.subscriptionUserInfoRaw` |
 | `profile-update-interval` | целое число **часов** | Рекомендация панели по частоте автообновления. Итоговый интервал = `max(userInterval, panelHours × 3600)` — сервер может только **увеличить** частоту, но не уменьшить пользовательский выбор ниже 5 минут. | `SubscriptionEntity.panelProfileUpdateIntervalHours` |
 | `support-url` | URL | Включает в карточке кнопку «Поддержка» (Telegram/web/mailto…). Применяются обычные правила sanitize: схема должна быть не пустой. | `SubscriptionEntity.supportURLString` |
 | `profile-web-page-url` | URL | Кнопка «Сайт» в карточке — на страницу панели/кабинета пользователя. | `SubscriptionEntity.webPageURLString` |
 | `announce` | `string` или `base64:<utf8>` | Короткое объявление панели, отображается в карточке. Текст обрезается до 200 символов. | `SubscriptionEntity.announceText` |
-| `routing-enable` | bool (Happ semantics) | Панель может **выключить** app-side routing для подписки (`false` / `0` / `no` / `off` / любой не-true token). Если `true` — routing включён. Если ключ не пришёл — значение `nil` (приложение использует свой глобальный флаг). | `SubscriptionEntity.panelRoutingEnabled` + `RoutingProfileStore.setRoutingEnabled` |
-| `routing` | Happ / Incy (см. ниже) | Импорт `RoutingProfile` из ответа подписки: парсер `RoutingSubscriptionAnnouncementParser`, декодирование `RoutingAnnounceDecoder`. При успешном разборе **перекрывает** ссылки в теле plaintext и вложенный routing в JSON. | `RoutingProfileStore.upsert` (+ активация профиля и routing при режиме `onadd`) |
-| `hide-source-url` | bool (Happ semantics) | `true` → на экране «Настройки подписки» **не показывать** секцию с URL источника. Пользователь не увидит и не скопирует URL. Удалить подписку целиком всё ещё можно. Если ключ не пришёл — значение сохраняется прежним (не сбрасывается на refresh). | `SubscriptionEntity.hideSourceURL` |
+| `routing-enable` | bool (распространённый в панелях формат) | Панель может **выключить** app-side routing для подписки (`false` / `0` / `no` / `off` / любой не-true token). Если `true` — routing включён. Если ключ не пришёл — значение `nil` (приложение использует свой глобальный флаг). | `SubscriptionEntity.panelRoutingEnabled` + `RoutingProfileStore.setRoutingEnabled` |
+| `routing` | Импорт routing (см. ниже) | Импорт `RoutingProfile` из ответа подписки: парсер `RoutingSubscriptionAnnouncementParser`, декодирование `RoutingAnnounceDecoder`. При успешном разборе **перекрывает** ссылки в теле plaintext и вложенный routing в JSON. | `RoutingProfileStore.upsert` (+ активация профиля и routing при режиме `onadd`) |
+| `hide-source-url` | bool (распространённый в панелях формат) | `true` → на экране «Настройки подписки» **не показывать** секцию с URL источника. Пользователь не увидит и не скопирует URL. Удалить подписку целиком всё ещё можно. Если ключ не пришёл — значение сохраняется прежним (не сбрасывается на refresh). | `SubscriptionEntity.hideSourceURL` |
 
-### Заголовок / директива `routing` (Happ / Incy)
+### Заголовок / директива `routing`
 
-Поддерживаемые формы (как у многих панелей Happ / Incy):
+Поддерживаемые формы (типичны для панелей подписок):
 
 1. **Сырой Base64** — всё значение — Base64 JSON профиля (опционально префикс `base64:`). Семантика **`onadd`**: после upsert профиль становится **активным**, routing **включается**.
 2. **Полная ссылка** — любая схема, в том числе без схемы `://routing/…`, с путём **`/routing/add/<base64>`** или **`/routing/onadd/<base64>`**:
@@ -99,9 +99,9 @@ vless://uuid@example.com:443?security=reality&type=tcp#de-node
 vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 ```
 
-### Совместимость с Happ / Incy
+### Имена заголовков и совместимость
 
-Набор имён, разделители (`key: value` или `key value` с одним пробелом) и семантика bool — совместимы с панелями, ориентированными на клиенты Happ / Incy. Ключ `hide-source-url` — специфичен для SharX Connect, но имя подобрано в том же стиле, и панель может отдавать его всем клиентам безопасно: клиенты, которые ключ не знают, просто его проигнорируют.
+Набор имён, разделители (`key: value` или `key value` с одним пробелом) и семантика bool совпадают с тем, что обычно шлют **панели подписок**. Ключ `hide-source-url` **специфичен для SharX Connect**; панель может отдавать его вместе с остальными: клиенты без поддержки ключа его игнорируют.
 
 ---
 
@@ -117,7 +117,7 @@ vless://uuid@example.com:443?security=reality&type=tcp#nl-node
 Значение может быть:
 
 - **Строка Base64** — декодируется через `RoutingAnnounceDecoder` (тот же формат, что payload в `sharx://routing/add/…`).
-- **Строка-URL** — например `happ://routing/onadd/<base64>` (те же правила, что у HTTP-заголовка `routing`).
+- **Строка-URL** — например `sharx://routing/onadd/<base64>` (те же правила, что у HTTP-заголовка `routing`).
 - **Вложенный JSON-объект** — декодируется как `RoutingProfile`.
 
 Если в корне JSON есть поле `GlobalProxy` / `globalProxy`, весь объект трактуется как `RoutingProfile`.
